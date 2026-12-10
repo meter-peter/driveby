@@ -1,0 +1,321 @@
+{
+ "petstore-baseline": {
+  "spectral": {
+   "n": 2,
+   "by_severity": {
+    "warn": 2
+   },
+   "by_rule": {
+    "oas3-unused-component": 2
+   },
+   "rule_severity": {
+    "oas3-unused-component": {
+     "warn": 2
+    }
+   }
+  },
+  "vacuum": {
+   "n": 102,
+   "by_severity": {
+    "warn": 54,
+    "info": 48
+   },
+   "by_rule": {
+    "component-description": 8,
+    "description-duplication": 48,
+    "oas3-missing-example": 36,
+    "oas3-parameter-description": 1,
+    "oas3-unused-component": 2,
+    "operation-description": 3,
+    "paths-kebab-case": 4
+   },
+   "rule_severity": {
+    "component-description": {
+     "warn": 8
+    },
+    "description-duplication": {
+     "info": 48
+    },
+    "oas3-missing-example": {
+     "warn": 36
+    },
+    "oas3-parameter-description": {
+     "warn": 1
+    },
+    "oas3-unused-component": {
+     "warn": 2
+    },
+    "operation-description": {
+     "warn": 3
+    },
+    "paths-kebab-case": {
+     "warn": 4
+    }
+   }
+  },
+  "vacuum_hard": {
+   "n": 280,
+   "by_severity": {
+    "warn": 119,
+    "info": 60,
+    "error": 101
+   },
+   "by_rule": {
+    "component-description": 8,
+    "contact-properties": 2,
+    "description-duplication": 48,
+    "oas3-missing-example": 34,
+    "oas3-parameter-description": 1,
+    "oas3-unused-component": 2,
+    "operation-4xx-response": 4,
+    "operation-description": 3,
+    "owasp-constrained-additionalProperties": 1,
+    "owasp-define-error-responses-401": 19,
+    "owasp-define-error-responses-429": 19,
+    "owasp-define-error-responses-500": 19,
+    "owasp-define-error-validation": 4,
+    "owasp-integer-limit": 17,
+    "owasp-jwt-best-practices": 1,
+    "owasp-no-additionalProperties": 1,
+    "owasp-no-credentials-in-url": 1,
+    "owasp-no-numeric-ids": 6,
+    "owasp-protection-global-safe": 4,
+    "owasp-protection-global-unsafe": 6,
+    "owasp-protection-global-unsafe-strict": 6,
+    "owasp-rate-limit": 45,
+    "owasp-security-hosts-https-oas3": 1,
+    "owasp-string-restricted": 24,
+    "paths-kebab-case": 4
+   },
+   "rule_severity": {
+    "component-description": {
+     "warn": 8
+    },
+    "contact-properties": {
+     "info": 2
+    },
+    "description-duplication": {
+     "info": 48
+    },
+    "oas3-missing-example": {
+     "warn": 34
+    },
+    "oas3-parameter-description": {
+     "warn": 1
+    },
+    "oas3-unused-component": {
+     "warn": 2
+    },
+    "operation-4xx-response": {
+     "warn": 4
+    },
+    "operation-description": {
+     "warn": 3
+    },
+    "owasp-constrained-additionalProperties": {
+     "warn": 1
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 19
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 19
+    },
+    "owasp-define-error-responses-500": {
+     "warn": 19
+    },
+    "owasp-define-error-validation": {
+     "warn": 4
+    },
+    "owasp-integer-limit": {
+     "error": 17
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    },
+    "owasp-no-additionalProperties": {
+     "warn": 1
+    },
+    "owasp-no-credentials-in-url": {
+     "error": 1
+    },
+    "owasp-no-numeric-ids": {
+     "error": 6
+    },
+    "owasp-protection-global-safe": {
+     "info": 4
+    },
+    "owasp-protection-global-unsafe": {
+     "error": 6
+    },
+    "owasp-protection-global-unsafe-strict": {
+     "info": 6
+    },
+    "owasp-rate-limit": {
+     "error": 45
+    },
+    "owasp-security-hosts-https-oas3": {
+     "error": 1
+    },
+    "owasp-string-restricted": {
+     "error": 24
+    },
+    "paths-kebab-case": {
+     "warn": 4
+    }
+   }
+  },
+  "vacuum_overall_score": 79,
+  "vacuum_category_scores": {
+   "Contract Information": 100,
+   "Operations": 96,
+   "Tags": 100,
+   "Schemas": 98,
+   "Validation": 100,
+   "Descriptions": 40,
+   "Security": 100,
+   "Examples": 66,
+   "OWASP": 100
+  }
+ },
+ "petstore-revised": {
+  "spectral": {
+   "n": 27,
+   "by_severity": {
+    "error": 23,
+    "warn": 4
+   },
+   "by_rule": {
+    "oas3-valid-media-example": 23,
+    "oas3-unused-component": 4
+   },
+   "rule_severity": {
+    "oas3-valid-media-example": {
+     "error": 23
+    },
+    "oas3-unused-component": {
+     "warn": 4
+    }
+   }
+  },
+  "vacuum": {
+   "n": 43,
+   "by_severity": {
+    "warn": 29,
+    "info": 14
+   },
+   "by_rule": {
+    "oas3-valid-schema-example": 17,
+    "description-duplication": 14,
+    "paths-kebab-case": 4,
+    "oas3-missing-example": 4,
+    "oas3-unused-component": 4
+   },
+   "rule_severity": {
+    "oas3-valid-schema-example": {
+     "warn": 17
+    },
+    "description-duplication": {
+     "info": 14
+    },
+    "paths-kebab-case": {
+     "warn": 4
+    },
+    "oas3-missing-example": {
+     "warn": 4
+    },
+    "oas3-unused-component": {
+     "warn": 4
+    }
+   }
+  },
+  "vacuum_hard": {
+   "n": 108,
+   "by_severity": {
+    "info": 16,
+    "error": 42,
+    "warn": 50
+   },
+   "by_rule": {
+    "contact-properties": 2,
+    "owasp-security-hosts-https-oas3": 1,
+    "oas3-valid-schema-example": 17,
+    "owasp-define-error-responses-401": 19,
+    "description-duplication": 14,
+    "paths-kebab-case": 4,
+    "oas3-missing-example": 4,
+    "owasp-string-restricted": 26,
+    "owasp-no-numeric-ids": 6,
+    "owasp-rate-limit": 5,
+    "owasp-constrained-additionalProperties": 1,
+    "owasp-integer-limit": 2,
+    "owasp-no-additionalProperties": 1,
+    "owasp-no-credentials-in-url": 1,
+    "oas3-unused-component": 4,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "contact-properties": {
+     "info": 2
+    },
+    "owasp-security-hosts-https-oas3": {
+     "error": 1
+    },
+    "oas3-valid-schema-example": {
+     "warn": 17
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 19
+    },
+    "description-duplication": {
+     "info": 14
+    },
+    "paths-kebab-case": {
+     "warn": 4
+    },
+    "oas3-missing-example": {
+     "warn": 4
+    },
+    "owasp-string-restricted": {
+     "error": 26
+    },
+    "owasp-no-numeric-ids": {
+     "error": 6
+    },
+    "owasp-rate-limit": {
+     "error": 5
+    },
+    "owasp-constrained-additionalProperties": {
+     "warn": 1
+    },
+    "owasp-integer-limit": {
+     "error": 2
+    },
+    "owasp-no-additionalProperties": {
+     "warn": 1
+    },
+    "owasp-no-credentials-in-url": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 4
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "vacuum_overall_score": 89,
+  "vacuum_category_scores": {
+   "Contract Information": 100,
+   "Operations": 91,
+   "Tags": 100,
+   "Schemas": 91,
+   "Validation": 100,
+   "Descriptions": 68,
+   "Security": 100,
+   "Examples": 52,
+   "OWASP": 100
+  }
+ }
+}

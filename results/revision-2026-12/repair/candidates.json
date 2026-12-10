@@ -1,0 +1,320 @@
+{
+ "seed": 20261210,
+ "candidates": [
+  {
+   "key": "googleapis.com:plus",
+   "provider": "googleapis.com",
+   "url": "https://api.apis.guru/v2/specs/googleapis.com/plus/v1/openapi.json",
+   "ops": 9,
+   "bytes": 74196
+  },
+  {
+   "key": "amazonaws.com:AWSMigrationHub",
+   "provider": "amazonaws.com",
+   "url": "https://api.apis.guru/v2/specs/amazonaws.com/AWSMigrationHub/2017-05-31/openapi.json",
+   "ops": 17,
+   "bytes": 130960
+  },
+  {
+   "key": "seldon.local:wrapper",
+   "provider": "seldon.local",
+   "url": "https://api.apis.guru/v2/specs/seldon.local/wrapper/0.1/openapi.json",
+   "ops": 12,
+   "bytes": 25736
+  },
+  {
+   "key": "twilio.com:twilio_insights_v1",
+   "provider": "twilio.com",
+   "url": "https://api.apis.guru/v2/specs/twilio.com/twilio_insights_v1/1.42.0/openapi.json",
+   "ops": 17,
+   "bytes": 98775
+  },
+  {
+   "key": "nexmo.com:reports",
+   "provider": "nexmo.com",
+   "url": "https://api.apis.guru/v2/specs/nexmo.com/reports/2.2.2/openapi.json",
+   "ops": 6,
+   "bytes": 110771
+  },
+  {
+   "key": "vtex.local:Marketplace-APIs",
+   "provider": "vtex.local",
+   "url": "https://api.apis.guru/v2/specs/vtex.local/Marketplace-APIs/1.0/openapi.json",
+   "ops": 23,
+   "bytes": 134230
+  },
+  {
+   "key": "vonage.com:vgis",
+   "provider": "vonage.com",
+   "url": "https://api.apis.guru/v2/specs/vonage.com/vgis/1.0.1/openapi.json",
+   "ops": 20,
+   "bytes": 63466
+  },
+  {
+   "key": "microsoft.com:cognitiveservices-Prediction",
+   "provider": "microsoft.com",
+   "url": "https://api.apis.guru/v2/specs/microsoft.com/cognitiveservices-Prediction/3.0/openapi.json",
+   "ops": 8,
+   "bytes": 48894
+  },
+  {
+   "key": "worldtimeapi.org",
+   "provider": "worldtimeapi.org",
+   "url": "https://api.apis.guru/v2/specs/worldtimeapi.org/20210108/openapi.json",
+   "ops": 12,
+   "bytes": 13386
+  },
+  {
+   "key": "gettyimages.com",
+   "provider": "gettyimages.com",
+   "url": "https://api.apis.guru/v2/specs/gettyimages.com/3/openapi.json",
+   "ops": 52,
+   "bytes": 394433
+  },
+  {
+   "key": "apisetu.gov.in:labourbih",
+   "provider": "apisetu.gov.in",
+   "url": "https://api.apis.guru/v2/specs/apisetu.gov.in/labourbih/3.0.0/openapi.json",
+   "ops": 7,
+   "bytes": 57367
+  },
+  {
+   "key": "enode.io",
+   "provider": "enode.io",
+   "url": "https://api.apis.guru/v2/specs/enode.io/1.3.10/openapi.json",
+   "ops": 28,
+   "bytes": 73409
+  },
+  {
+   "key": "change.local",
+   "provider": "change.local",
+   "url": "https://api.apis.guru/v2/specs/change.local/v1/openapi.json",
+   "ops": 8,
+   "bytes": 18662
+  },
+  {
+   "key": "apache.org:qakka",
+   "provider": "apache.org",
+   "url": "https://api.apis.guru/v2/specs/apache.org/qakka/v1/openapi.json",
+   "ops": 10,
+   "bytes": 14043
+  },
+  {
+   "key": "symanto.net",
+   "provider": "symanto.net",
+   "url": "https://api.apis.guru/v2/specs/symanto.net/1.0/openapi.json",
+   "ops": 7,
+   "bytes": 17942
+  },
+  {
+   "key": "doqs.dev",
+   "provider": "doqs.dev",
+   "url": "https://api.apis.guru/v2/specs/doqs.dev/1.0/openapi.json",
+   "ops": 14,
+   "bytes": 39511
+  },
+  {
+   "key": "codat.io:assess",
+   "provider": "codat.io",
+   "url": "https://api.apis.guru/v2/specs/codat.io/assess/1.0/openapi.json",
+   "ops": 27,
+   "bytes": 297859
+  },
+  {
+   "key": "wikipathways.org",
+   "provider": "wikipathways.org",
+   "url": "https://api.apis.guru/v2/specs/wikipathways.org/1.0/openapi.json",
+   "ops": 27,
+   "bytes": 36716
+  },
+  {
+   "key": "wiremock.org:admin",
+   "provider": "wiremock.org",
+   "url": "https://api.apis.guru/v2/specs/wiremock.org/admin/2.35.0/openapi.json",
+   "ops": 33,
+   "bytes": 281253
+  },
+  {
+   "key": "libretranslate.local",
+   "provider": "libretranslate.local",
+   "url": "https://api.apis.guru/v2/specs/libretranslate.local/1.3.9/openapi.json",
+   "ops": 6,
+   "bytes": 12296
+  },
+  {
+   "key": "parliament.uk:bills",
+   "provider": "parliament.uk",
+   "url": "https://api.apis.guru/v2/specs/parliament.uk/bills/v1/openapi.json",
+   "ops": 19,
+   "bytes": 70301
+  },
+  {
+   "key": "adyen.com:AccountService",
+   "provider": "adyen.com",
+   "url": "https://api.apis.guru/v2/specs/adyen.com/AccountService/6/openapi.json",
+   "ops": 20,
+   "bytes": 212123
+  },
+  {
+   "key": "qualtrics.com",
+   "provider": "qualtrics.com",
+   "url": "https://api.apis.guru/v2/specs/qualtrics.com/0.2/openapi.json",
+   "ops": 8,
+   "bytes": 19862
+  },
+  {
+   "key": "isendpro.com",
+   "provider": "isendpro.com",
+   "url": "https://api.apis.guru/v2/specs/isendpro.com/1.1.1/openapi.json",
+   "ops": 14,
+   "bytes": 66803
+  },
+  {
+   "key": "circl.lu:hashlookup",
+   "provider": "circl.lu",
+   "url": "https://api.apis.guru/v2/specs/circl.lu/hashlookup/1.2/openapi.json",
+   "ops": 11,
+   "bytes": 9405
+  },
+  {
+   "key": "hubapi.com:crm",
+   "provider": "hubapi.com",
+   "url": "https://api.apis.guru/v2/specs/hubapi.com/crm/v3/openapi.json",
+   "ops": 6,
+   "bytes": 38141
+  },
+  {
+   "key": "sportsdata.io:nba-v3-stats",
+   "provider": "sportsdata.io",
+   "url": "https://api.apis.guru/v2/specs/sportsdata.io/nba-v3-stats/1.0/openapi.json",
+   "ops": 30,
+   "bytes": 96979
+  },
+  {
+   "key": "botschaft.local",
+   "provider": "botschaft.local",
+   "url": "https://api.apis.guru/v2/specs/botschaft.local/0.1.0/openapi.json",
+   "ops": 10,
+   "bytes": 17383
+  },
+  {
+   "key": "windows.net:graphrbac",
+   "provider": "windows.net",
+   "url": "https://api.apis.guru/v2/specs/windows.net/graphrbac/1.6/openapi.json",
+   "ops": 56,
+   "bytes": 177712
+  },
+  {
+   "key": "firmalyzer.com:iotvas",
+   "provider": "firmalyzer.com",
+   "url": "https://api.apis.guru/v2/specs/firmalyzer.com/iotvas/1.0/openapi.json",
+   "ops": 8,
+   "bytes": 27491
+  },
+  {
+   "key": "ticketmaster.com:discovery",
+   "provider": "ticketmaster.com",
+   "url": "https://api.apis.guru/v2/specs/ticketmaster.com/discovery/v2/openapi.json",
+   "ops": 13,
+   "bytes": 98722
+  },
+  {
+   "key": "xero.com:xero_files",
+   "provider": "xero.com",
+   "url": "https://api.apis.guru/v2/specs/xero.com/xero_files/2.9.4/openapi.json",
+   "ops": 16,
+   "bytes": 35017
+  },
+  {
+   "key": "letmc.com:customer",
+   "provider": "letmc.com",
+   "url": "https://api.apis.guru/v2/specs/letmc.com/customer/v2-customer/openapi.json",
+   "ops": 24,
+   "bytes": 62935
+  },
+  {
+   "key": "lufthansa.com:partner",
+   "provider": "lufthansa.com",
+   "url": "https://api.apis.guru/v2/specs/lufthansa.com/partner/1.0/openapi.json",
+   "ops": 16,
+   "bytes": 52354
+  },
+  {
+   "key": "surevoip.co.uk",
+   "provider": "surevoip.co.uk",
+   "url": "https://api.apis.guru/v2/specs/surevoip.co.uk/9dcb0dc8/openapi.json",
+   "ops": 28,
+   "bytes": 33676
+  },
+  {
+   "key": "tokenjay.app",
+   "provider": "tokenjay.app",
+   "url": "https://api.apis.guru/v2/specs/tokenjay.app/1.0.0/openapi.json",
+   "ops": 27,
+   "bytes": 55880
+  },
+  {
+   "key": "keyserv.solutions",
+   "provider": "keyserv.solutions",
+   "url": "https://api.apis.guru/v2/specs/keyserv.solutions/1.4.5/openapi.json",
+   "ops": 24,
+   "bytes": 29521
+  },
+  {
+   "key": "ideaconsult.net:enanomapper",
+   "provider": "ideaconsult.net",
+   "url": "https://api.apis.guru/v2/specs/ideaconsult.net/enanomapper/4.0.0/openapi.json",
+   "ops": 13,
+   "bytes": 56403
+  },
+  {
+   "key": "listennotes.com",
+   "provider": "listennotes.com",
+   "url": "https://api.apis.guru/v2/specs/listennotes.com/2.0/openapi.json",
+   "ops": 23,
+   "bytes": 151083
+  },
+  {
+   "key": "groundhog-day.com",
+   "provider": "groundhog-day.com",
+   "url": "https://api.apis.guru/v2/specs/groundhog-day.com/1.2.1/openapi.json",
+   "ops": 5,
+   "bytes": 40207
+  },
+  {
+   "key": "sakari.io",
+   "provider": "sakari.io",
+   "url": "https://api.apis.guru/v2/specs/sakari.io/1.0.1/openapi.json",
+   "ops": 26,
+   "bytes": 96875
+  },
+  {
+   "key": "1password.local:connect",
+   "provider": "1password.local",
+   "url": "https://api.apis.guru/v2/specs/1password.local/connect/1.5.7/openapi.json",
+   "ops": 15,
+   "bytes": 55679
+  },
+  {
+   "key": "lambdatest.com",
+   "provider": "lambdatest.com",
+   "url": "https://api.apis.guru/v2/specs/lambdatest.com/1.0.1/openapi.json",
+   "ops": 9,
+   "bytes": 33415
+  },
+  {
+   "key": "optimade.local",
+   "provider": "optimade.local",
+   "url": "https://api.apis.guru/v2/specs/optimade.local/1.1.0~develop/openapi.json",
+   "ops": 8,
+   "bytes": 209824
+  },
+  {
+   "key": "vectara.io",
+   "provider": "vectara.io",
+   "url": "https://api.apis.guru/v2/specs/vectara.io/1.0.0/openapi.json",
+   "ops": 9,
+   "bytes": 46702
+  }
+ ]
+}

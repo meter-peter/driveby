@@ -1,0 +1,81 @@
+controlled/_baseline
+   old P001:P P002:P P003:P P004:P P005:P P008:P (distinct reports over runs: 1)
+   new P001:P P002:P P003:P P004:P P005:P P008:P (distinct: 1)
+controlled/_combo_pair_43809
+   old P001:F P002:F P003:P P004:P P005:P P008:P (distinct reports over runs: 3)
+   new P001:F P002:F P003:P P004:P P005:P P008:P (distinct: 1)
+controlled/_combo_pair_62087
+   old P001:F P002:P P003:F P004:P P005:P P008:P (distinct reports over runs: 3)
+   new P001:F P002:P P003:F P004:P P005:P P008:P (distinct: 1)
+controlled/_combo_pair_86608
+   old NO REPORT (distinct reports over runs: 1)
+   new NO REPORT (distinct: 1)
+controlled/_combo_triple_80445
+   old P001:P P002:F P003:F P004:P P005:F P008:F (distinct reports over runs: 3)
+   new P001:P P002:F P003:F P004:P P005:F P008:F (distinct: 2)
+controlled/p001-duplicate-opid
+   old P001:F P002:P P003:P P004:P P005:P P008:P (distinct reports over runs: 2)
+   new P001:F P002:P P003:P P004:P P005:P P008:P (distinct: 1)
+controlled/p001-invalid-method
+   old P001:F P002:P P003:P P004:P P005:P P008:P (distinct reports over runs: 1)
+   new P001:F P002:P P003:P P004:P P005:P P008:P (distinct: 1)
+controlled/p002-strip-contact
+   old P001:P P002:F P003:P P004:P P005:P P008:P (distinct reports over runs: 1)
+   new P001:P P002:F P003:P P004:P P005:P P008:P (distinct: 1)
+controlled/p002-strip-descriptions
+   old P001:P P002:F P003:P P004:P P005:P P008:F (distinct reports over runs: 3)
+   new P001:P P002:F P003:P P004:P P005:P P008:F (distinct: 1)
+controlled/p002-strip-examples
+   old P001:P P002:F P003:P P004:P P005:P P008:P (distinct reports over runs: 3)
+   new P001:P P002:F P003:P P004:P P005:P P008:P (distinct: 1)
+controlled/p003-strip-4xx-5xx
+   old P001:P P002:P P003:F P004:P P005:P P008:P (distinct reports over runs: 3)
+   new P001:P P002:P P003:F P004:P P005:P P008:P (distinct: 1)
+controlled/p003-strip-shared-responses
+   old P001:P P002:P P003:F P004:P P005:P P008:P (distinct reports over runs: 1)
+   new P001:P P002:P P003:F P004:P P005:P P008:P (distinct: 1)
+controlled/p004-strip-constraints
+   old NO REPORT (distinct reports over runs: 1)
+   new NO REPORT (distinct: 1)
+controlled/p004-untype-request-bodies
+   old P001:P P002:P P003:P P004:F P005:P P008:P (distinct reports over runs: 2)
+   new P001:P P002:P P003:P P004:F P005:P P008:P (distinct: 1)
+controlled/p005-strip-global-security
+   old P001:P P002:P P003:P P004:P P005:F P008:P (distinct reports over runs: 2)
+   new P001:P P002:P P003:P P004:P P005:F P008:P (distinct: 1)
+controlled/p005-strip-op-security
+   old P001:P P002:P P003:P P004:P P005:P P008:P (distinct reports over runs: 1)
+   new P001:P P002:P P003:P P004:P P005:P P008:P (distinct: 1)
+controlled/p005-strip-security-schemes
+   old P001:P P002:P P003:P P004:P P005:F P008:P (distinct reports over runs: 2)
+   new P001:P P002:P P003:P P004:P P005:F P008:P (distinct: 1)
+controlled/p008-invalid-version
+   old P001:P P002:P P003:P P004:P P005:P P008:F (distinct reports over runs: 1)
+   new P001:P P002:P P003:P P004:P P005:P P008:F (distinct: 1)
+controlled/p008-strip-strategy-doc
+   old P001:P P002:P P003:P P004:P P005:P P008:F (distinct reports over runs: 1)
+   new P001:P P002:P P003:P P004:P P005:P P008:F (distinct: 1)
+controlled/p009-strip-param-examples
+   old P001:P P002:P P003:P P004:P P005:P P008:P (distinct reports over runs: 1)
+   new P001:P P002:P P003:P P004:P P005:P P008:P (distinct: 1)
+suite/bad-docs
+   old NO REPORT (distinct reports over runs: 1)
+   new NO REPORT (distinct: 1)
+suite/broken
+   old P001:P P002:P P003:P P004:P P005:P P008:P (distinct reports over runs: 1)
+   new P001:P P002:P P003:P P004:P P005:P P008:P (distinct: 1)
+suite/no-auth
+   old P001:P P002:P P003:P P004:P P005:F P008:P (distinct reports over runs: 3)
+   new P001:P P002:P P003:P P004:P P005:F P008:P (distinct: 1)
+suite/perfect
+   old P001:P P002:P P003:P P004:P P005:P P008:P (distinct reports over runs: 1)
+   new P001:P P002:P P003:P P004:P P005:P P008:P (distinct: 1)
+suite/slow
+   old P001:P P002:P P003:P P004:P P005:P P008:P (distinct reports over runs: 1)
+   new P001:P P002:P P003:P P004:P P005:P P008:P (distinct: 1)
+feedback/petstore-baseline
+   old P001:P P002:F P003:F P004:F P005:F P008:F (distinct reports over runs: 1)
+   new P001:P P002:F P003:F P004:F P005:F P008:F (distinct: 1)
+feedback/petstore-revised
+   old P001:F P002:P P003:F P004:P P005:P P008:P (distinct reports over runs: 1)
+   new P001:F P002:P P003:F P004:P P005:P P008:P (distinct: 1)
