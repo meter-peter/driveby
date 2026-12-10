@@ -110,7 +110,8 @@ func (p *P008Versioning) Check(_ context.Context, doc spec.APISpec, mode types.V
 
 	if !allPassed {
 		var failed []string
-		for check, passed := range checks {
+		for _, kv := range spec.Sorted(checks) {
+			check, passed := kv.Key, kv.Value
 			if !passed {
 				failed = append(failed, fmt.Sprintf("%s: %s", check, messages[check]))
 			}
@@ -130,11 +131,13 @@ func (p *P008Versioning) checkDeprecation(doc spec.APISpec, checks map[string]bo
 	var deprecatedOps []string
 	var missingNotice []string
 
-	for path, item := range paths {
+	for _, kv := range spec.Sorted(paths) {
+		path, item := kv.Key, kv.Value
 		if item == nil || item.Operations == nil {
 			continue
 		}
-		for method, op := range item.Operations {
+		for _, kv := range spec.Sorted(item.Operations) {
+			method, op := kv.Key, kv.Value
 			if op == nil || !op.Deprecated {
 				continue
 			}

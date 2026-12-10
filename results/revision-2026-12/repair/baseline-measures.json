@@ -1,0 +1,481 @@
+{
+ "googleapis-com_plus": {
+  "driveby": {
+   "P001": true,
+   "P002": false,
+   "P003": false,
+   "P004": false,
+   "P005": false,
+   "P008": false
+  },
+  "driveby_err": "",
+  "driveby_summary": {
+   "CriticalIssues": 4,
+   "Warnings": 1,
+   "Info": 0,
+   "Categories": [
+    "Documentation",
+    "Error Handling",
+    "Schema",
+    "Security",
+    "Versioning"
+   ],
+   "FailedTags": [
+    "authentication",
+    "authorization",
+    "compatibility",
+    "documentation",
+    "errors",
+    "lifecycle",
+    "quality",
+    "request",
+    "responses",
+    "schema",
+    "security",
+    "standards",
+    "usability",
+    "validation",
+    "versioning"
+   ],
+   "TestSummary": null
+  },
+  "spectral": {
+   "error": 2,
+   "warn": 0,
+   "info": 0,
+   "n": 2,
+   "valid_media_example_err": 0,
+   "by_rule": {
+    "no-$ref-siblings|error": 2
+   }
+  },
+  "vacuum": {
+   "overall": 57,
+   "cats": {
+    "Contract Information": 100,
+    "Operations": 100,
+    "Tags": 100,
+    "Schemas": 98,
+    "Validation": 100,
+    "Descriptions": 26,
+    "Security": 100,
+    "Examples": 77,
+    "OWASP": 100
+   }
+  },
+  "sha256": "4e74f226f61ba38dc438c6d0284e849043c3dc2e654684eddf8717fec20a9cc0"
+ },
+ "amazonaws-com_AWSMigrationHub": {
+  "driveby": {
+   "P001": false,
+   "P002": false,
+   "P003": false,
+   "P004": false,
+   "P005": true,
+   "P008": false
+  },
+  "driveby_err": "",
+  "driveby_summary": {
+   "CriticalIssues": 4,
+   "Warnings": 1,
+   "Info": 0,
+   "Categories": [
+    "Documentation",
+    "Error Handling",
+    "Schema",
+    "Specification",
+    "Versioning"
+   ],
+   "FailedTags": [
+    "compatibility",
+    "compliance",
+    "documentation",
+    "errors",
+    "lifecycle",
+    "openapi",
+    "quality",
+    "request",
+    "responses",
+    "schema",
+    "specification",
+    "standards",
+    "usability",
+    "validation",
+    "versioning"
+   ],
+   "TestSummary": null
+  },
+  "spectral": {
+   "error": 0,
+   "warn": 17,
+   "info": 0,
+   "n": 17,
+   "valid_media_example_err": 0,
+   "by_rule": {
+    "operation-tags|warn": 17
+   }
+  },
+  "vacuum": {
+   "overall": 10,
+   "cats": {
+    "Contract Information": 100,
+    "Operations": 98,
+    "Tags": 98,
+    "Schemas": 84,
+    "Validation": 100,
+    "Descriptions": 52,
+    "Security": 100,
+    "Examples": 71,
+    "OWASP": 100
+   }
+  },
+  "sha256": "204a6298ed44299f7d716d7a338c15d1e068fed73fa67332ebaf29ea16d834cd"
+ },
+ "twilio-com_twilio_insights_v1": {
+  "driveby": {
+   "P001": false,
+   "P002": false,
+   "P003": false,
+   "P004": false,
+   "P005": false,
+   "P008": false
+  },
+  "driveby_err": "",
+  "driveby_summary": {
+   "CriticalIssues": 5,
+   "Warnings": 1,
+   "Info": 0,
+   "Categories": [
+    "Documentation",
+    "Error Handling",
+    "Schema",
+    "Security",
+    "Specification",
+    "Versioning"
+   ],
+   "FailedTags": [
+    "authentication",
+    "authorization",
+    "compatibility",
+    "compliance",
+    "documentation",
+    "errors",
+    "lifecycle",
+    "openapi",
+    "quality",
+    "request",
+    "responses",
+    "schema",
+    "security",
+    "specification",
+    "standards",
+    "usability",
+    "validation",
+    "versioning"
+   ],
+   "TestSummary": null
+  },
+  "spectral": {
+   "error": 112,
+   "warn": 26,
+   "info": 0,
+   "n": 138,
+   "valid_media_example_err": 0,
+   "by_rule": {
+    "no-$ref-siblings|error": 112,
+    "oas3-unused-component|warn": 2,
+    "operation-description|warn": 7,
+    "operation-tags|warn": 17
+   }
+  },
+  "vacuum": {
+   "overall": 10,
+   "cats": {
+    "Contract Information": 100,
+    "Operations": 98,
+    "Tags": 97,
+    "Schemas": 51,
+    "Validation": 100,
+    "Descriptions": 63,
+    "Security": 100,
+    "Examples": 93,
+    "OWASP": 100
+   }
+  },
+  "sha256": "635b8dc9997a1a0ccc7f282179fdda6ef0af0a4da9291565593c5ff01c93c89a"
+ },
+ "nexmo-com_reports": {
+  "driveby": {
+   "P001": false,
+   "P002": false,
+   "P003": false,
+   "P004": false,
+   "P005": false,
+   "P008": false
+  },
+  "driveby_err": "",
+  "driveby_summary": {
+   "CriticalIssues": 5,
+   "Warnings": 1,
+   "Info": 0,
+   "Categories": [
+    "Documentation",
+    "Error Handling",
+    "Schema",
+    "Security",
+    "Specification",
+    "Versioning"
+   ],
+   "FailedTags": [
+    "authentication",
+    "authorization",
+    "compatibility",
+    "compliance",
+    "documentation",
+    "errors",
+    "lifecycle",
+    "openapi",
+    "quality",
+    "request",
+    "responses",
+    "schema",
+    "security",
+    "specification",
+    "standards",
+    "usability",
+    "validation",
+    "versioning"
+   ],
+   "TestSummary": null
+  },
+  "spectral": {
+   "error": 36,
+   "warn": 7,
+   "info": 0,
+   "n": 43,
+   "valid_media_example_err": 4,
+   "by_rule": {
+    "oas3-unused-component|warn": 1,
+    "oas3-valid-media-example|error": 4,
+    "oas3-valid-schema-example|error": 32,
+    "operation-tags|warn": 6
+   }
+  },
+  "vacuum": {
+   "overall": 24,
+   "cats": {
+    "Contract Information": 100,
+    "Operations": 100,
+    "Tags": 99,
+    "Schemas": 44,
+    "Validation": 100,
+    "Descriptions": 68,
+    "Security": 100,
+    "Examples": 91,
+    "OWASP": 100
+   }
+  },
+  "sha256": "1c4fcd3ea1b33984908da7d4396701b5f2089de04aa01619d43235113fd94428"
+ },
+ "vtex-local_Marketplace-APIs": {
+  "driveby": {
+   "P001": true,
+   "P002": false,
+   "P003": false,
+   "P004": false,
+   "P005": false,
+   "P008": false
+  },
+  "driveby_err": "",
+  "driveby_summary": {
+   "CriticalIssues": 4,
+   "Warnings": 1,
+   "Info": 0,
+   "Categories": [
+    "Documentation",
+    "Error Handling",
+    "Schema",
+    "Security",
+    "Versioning"
+   ],
+   "FailedTags": [
+    "authentication",
+    "authorization",
+    "compatibility",
+    "documentation",
+    "errors",
+    "lifecycle",
+    "quality",
+    "request",
+    "responses",
+    "schema",
+    "security",
+    "standards",
+    "usability",
+    "validation",
+    "versioning"
+   ],
+   "TestSummary": null
+  },
+  "spectral": {
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "n": 0,
+   "valid_media_example_err": 0,
+   "by_rule": {}
+  },
+  "vacuum": {
+   "overall": 67,
+   "cats": {
+    "Contract Information": 100,
+    "Operations": 100,
+    "Tags": 100,
+    "Schemas": 85,
+    "Validation": 100,
+    "Descriptions": 17,
+    "Security": 100,
+    "Examples": 100,
+    "OWASP": 100
+   }
+  },
+  "sha256": "f8d28c363301bbf1add39f0e02dcf995638ac496e6d991e8d8705b69104b5cbb"
+ },
+ "vonage-com_vgis": {
+  "driveby": {
+   "P001": false,
+   "P002": false,
+   "P003": false,
+   "P004": false,
+   "P005": false,
+   "P008": false
+  },
+  "driveby_err": "",
+  "driveby_summary": {
+   "CriticalIssues": 5,
+   "Warnings": 1,
+   "Info": 0,
+   "Categories": [
+    "Documentation",
+    "Error Handling",
+    "Schema",
+    "Security",
+    "Specification",
+    "Versioning"
+   ],
+   "FailedTags": [
+    "authentication",
+    "authorization",
+    "compatibility",
+    "compliance",
+    "documentation",
+    "errors",
+    "lifecycle",
+    "openapi",
+    "quality",
+    "request",
+    "responses",
+    "schema",
+    "security",
+    "specification",
+    "standards",
+    "usability",
+    "validation",
+    "versioning"
+   ],
+   "TestSummary": null
+  },
+  "spectral": {
+   "error": 12,
+   "warn": 19,
+   "info": 0,
+   "n": 31,
+   "valid_media_example_err": 0,
+   "by_rule": {
+    "oas3-valid-schema-example|error": 12,
+    "operation-description|warn": 19
+   }
+  },
+  "vacuum": {
+   "overall": 52,
+   "cats": {
+    "Contract Information": 100,
+    "Operations": 100,
+    "Tags": 100,
+    "Schemas": 100,
+    "Validation": 100,
+    "Descriptions": 31,
+    "Security": 100,
+    "Examples": 70,
+    "OWASP": 100
+   }
+  },
+  "sha256": "f818eadce81ffd50dd2f4c625be14c6cdb65b7023c2d45e68313b1ec6e16c2db"
+ },
+ "petstore-v3": {
+  "driveby": {
+   "P001": true,
+   "P002": false,
+   "P003": false,
+   "P004": false,
+   "P005": false,
+   "P008": false
+  },
+  "driveby_err": "",
+  "driveby_summary": {
+   "CriticalIssues": 4,
+   "Warnings": 1,
+   "Info": 0,
+   "Categories": [
+    "Documentation",
+    "Error Handling",
+    "Schema",
+    "Security",
+    "Versioning"
+   ],
+   "FailedTags": [
+    "authentication",
+    "authorization",
+    "compatibility",
+    "documentation",
+    "errors",
+    "lifecycle",
+    "quality",
+    "request",
+    "responses",
+    "schema",
+    "security",
+    "standards",
+    "usability",
+    "validation",
+    "versioning"
+   ],
+   "TestSummary": null
+  },
+  "spectral": {
+   "error": 0,
+   "warn": 2,
+   "info": 0,
+   "n": 2,
+   "valid_media_example_err": 0,
+   "by_rule": {
+    "oas3-unused-component|warn": 2
+   }
+  },
+  "vacuum": {
+   "overall": 79,
+   "cats": {
+    "Contract Information": 100,
+    "Operations": 96,
+    "Tags": 100,
+    "Schemas": 98,
+    "Validation": 100,
+    "Descriptions": 40,
+    "Security": 100,
+    "Examples": 66,
+    "OWASP": 100
+   }
+  },
+  "sha256": "00441c05add60f28da55eb4563d3fb6bbda364ba8eb7b381e2e2c98613005c82"
+ }
+}

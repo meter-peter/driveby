@@ -1,0 +1,50 @@
+[
+ {
+  "name": "googleapis-com_plus",
+  "key": "googleapis.com:plus",
+  "url": "https://api.apis.guru/v2/specs/googleapis.com/plus/v1/openapi.json",
+  "sha256": "4e74f226f61ba38dc438c6d0284e849043c3dc2e654684eddf8717fec20a9cc0",
+  "ops": 9,
+  "failed": 5
+ },
+ {
+  "name": "amazonaws-com_AWSMigrationHub",
+  "key": "amazonaws.com:AWSMigrationHub",
+  "url": "https://api.apis.guru/v2/specs/amazonaws.com/AWSMigrationHub/2017-05-31/openapi.json",
+  "sha256": "204a6298ed44299f7d716d7a338c15d1e068fed73fa67332ebaf29ea16d834cd",
+  "ops": 17,
+  "failed": 5
+ },
+ {
+  "name": "twilio-com_twilio_insights_v1",
+  "key": "twilio.com:twilio_insights_v1",
+  "url": "https://api.apis.guru/v2/specs/twilio.com/twilio_insights_v1/1.42.0/openapi.json",
+  "sha256": "635b8dc9997a1a0ccc7f282179fdda6ef0af0a4da9291565593c5ff01c93c89a",
+  "ops": 17,
+  "failed": 6
+ },
+ {
+  "name": "nexmo-com_reports",
+  "key": "nexmo.com:reports",
+  "url": "https://api.apis.guru/v2/specs/nexmo.com/reports/2.2.2/openapi.json",
+  "sha256": "1c4fcd3ea1b33984908da7d4396701b5f2089de04aa01619d43235113fd94428",
+  "ops": 6,
+  "failed": 6
+ },
+ {
+  "name": "vtex-local_Marketplace-APIs",
+  "key": "vtex.local:Marketplace-APIs",
+  "url": "https://api.apis.guru/v2/specs/vtex.local/Marketplace-APIs/1.0/openapi.json",
+  "sha256": "f8d28c363301bbf1add39f0e02dcf995638ac496e6d991e8d8705b69104b5cbb",
+  "ops": 23,
+  "failed": 5
+ },
+ {
+  "name": "vonage-com_vgis",
+  "key": "vonage.com:vgis",
+  "url": "https://api.apis.guru/v2/specs/vonage.com/vgis/1.0.1/openapi.json",
+  "sha256": "f818eadce81ffd50dd2f4c625be14c6cdb65b7023c2d45e68313b1ec6e16c2db",
+  "ops": 20,
+  "failed": 6
+ }
+]

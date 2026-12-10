@@ -78,18 +78,21 @@ func (p *P001Compliance) Check(ctx context.Context, doc spec.APISpec, mode types
 
 	// Check for duplicate operationIds
 	operationIDs := make(map[string][]string)
-	for path, pathItem := range paths {
+	for _, kv := range spec.Sorted(paths) {
+		path, pathItem := kv.Key, kv.Value
 		if pathItem == nil || pathItem.Operations == nil {
 			continue
 		}
-		for method, operation := range pathItem.Operations {
+		for _, kv := range spec.Sorted(pathItem.Operations) {
+			method, operation := kv.Key, kv.Value
 			if operation != nil && operation.OperationID != "" {
 				operationIDs[operation.OperationID] = append(operationIDs[operation.OperationID], fmt.Sprintf("%s %s", method, path))
 			}
 		}
 	}
 	duplicates := []string{}
-	for opID, locations := range operationIDs {
+	for _, kv := range spec.Sorted(operationIDs) {
+		opID, locations := kv.Key, kv.Value
 		if len(locations) > 1 {
 			duplicates = append(duplicates, fmt.Sprintf("%s used in: %s", opID, strings.Join(locations, ", ")))
 		}
@@ -113,11 +116,12 @@ func (p *P001Compliance) Check(ctx context.Context, doc spec.APISpec, mode types
 		"TRACE":   true,
 	}
 	invalidMethods := []string{}
-	for path, pathItem := range paths {
+	for _, kv := range spec.Sorted(paths) {
+		path, pathItem := kv.Key, kv.Value
 		if pathItem == nil || pathItem.Operations == nil {
 			continue
 		}
-		for method := range pathItem.Operations {
+		for _, method := range spec.SortedKeys(pathItem.Operations) {
 			if !validMethods[method] {
 				invalidMethods = append(invalidMethods, fmt.Sprintf("%s %s", method, path))
 			}
@@ -133,7 +137,8 @@ func (p *P001Compliance) Check(ctx context.Context, doc spec.APISpec, mode types
 	// OpenAPI 3.x-only: check for null type in schemas.
 	if doc.Type() == spec.SpecTypeOpenAPI3 {
 		if comps := doc.Components(); comps != nil && comps.Schemas != nil {
-			for name, schema := range comps.Schemas {
+			for _, kv := range spec.Sorted(comps.Schemas) {
+				name, schema := kv.Key, kv.Value
 				if schema == nil {
 					continue
 				}
@@ -166,7 +171,8 @@ func (p *P001Compliance) Check(ctx context.Context, doc spec.APISpec, mode types
 
 	if !allPassed {
 		var failedChecks []string
-		for check, passed := range checks {
+		for _, kv := range spec.Sorted(checks) {
+			check, passed := kv.Key, kv.Value
 			if !passed {
 				failedChecks = append(failedChecks, fmt.Sprintf("%s: %s", check, messages[check]))
 			}

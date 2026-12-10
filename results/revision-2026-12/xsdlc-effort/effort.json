@@ -1,0 +1,318 @@
+{
+ "one_xsdlc_3env": {
+  "objects": 44,
+  "wrapper_kinds": {
+   "Object": 28,
+   "RepositoryFile": 6,
+   "Branch": 6,
+   "BranchProtection": 3,
+   "Repository": 1
+  },
+  "effective_kinds": {
+   "Application": 3,
+   "Secret": 4,
+   "RepositoryFile": 6,
+   "Branch": 6,
+   "BranchProtection": 3,
+   "EventBus": 1,
+   "EventSource": 2,
+   "Service": 2,
+   "Repository": 1,
+   "GitRepository": 1,
+   "Ingress": 2,
+   "PromotionStrategy": 3,
+   "Role": 2,
+   "RoleBinding": 2,
+   "ScmProvider": 1,
+   "Sensor": 2,
+   "ServiceAccount": 1,
+   "WorkflowTemplate": 2
+  },
+  "systems": {
+   "Argo CD": 3,
+   "Kubernetes core (Secret/Service/Ingress/RBAC/SA)": 13,
+   "GitHub": 16,
+   "Argo Events": 5,
+   "GitOps Promoter": 5,
+   "Argo Workflows": 2
+  },
+  "lines": 2651,
+  "bytes": 76997
+ },
+ "xr_claim": {
+  "2": {
+   "lines": 26,
+   "bytes": 575
+  },
+  "3": {
+   "lines": 33,
+   "bytes": 760
+  },
+  "4": {
+   "lines": 40,
+   "bytes": 945
+  }
+ },
+ "original_example_claim": {
+  "lines": 39,
+  "bytes": 766
+ },
+ "per_E": {
+  "2": {
+   "objects": 30,
+   "wrapper_kinds": {
+    "Object": 18,
+    "RepositoryFile": 5,
+    "Branch": 4,
+    "BranchProtection": 2,
+    "Repository": 1
+   },
+   "effective_kinds": {
+    "Application": 2,
+    "Secret": 3,
+    "RepositoryFile": 5,
+    "Branch": 4,
+    "BranchProtection": 2,
+    "EventBus": 1,
+    "EventSource": 1,
+    "Service": 1,
+    "Repository": 1,
+    "GitRepository": 1,
+    "Ingress": 1,
+    "PromotionStrategy": 2,
+    "Role": 1,
+    "RoleBinding": 1,
+    "ScmProvider": 1,
+    "Sensor": 1,
+    "ServiceAccount": 1,
+    "WorkflowTemplate": 1
+   },
+   "systems": {
+    "Argo CD": 2,
+    "Kubernetes core (Secret/Service/Ingress/RBAC/SA)": 8,
+    "GitHub": 12,
+    "Argo Events": 3,
+    "GitOps Promoter": 4,
+    "Argo Workflows": 1
+   },
+   "lines": 1635,
+   "bytes": 46281
+  },
+  "3": {
+   "objects": 44,
+   "wrapper_kinds": {
+    "Object": 28,
+    "RepositoryFile": 6,
+    "Branch": 6,
+    "BranchProtection": 3,
+    "Repository": 1
+   },
+   "effective_kinds": {
+    "Application": 3,
+    "Secret": 4,
+    "RepositoryFile": 6,
+    "Branch": 6,
+    "BranchProtection": 3,
+    "EventBus": 1,
+    "EventSource": 2,
+    "Service": 2,
+    "Repository": 1,
+    "GitRepository": 1,
+    "Ingress": 2,
+    "PromotionStrategy": 3,
+    "Role": 2,
+    "RoleBinding": 2,
+    "ScmProvider": 1,
+    "Sensor": 2,
+    "ServiceAccount": 1,
+    "WorkflowTemplate": 2
+   },
+   "systems": {
+    "Argo CD": 3,
+    "Kubernetes core (Secret/Service/Ingress/RBAC/SA)": 13,
+    "GitHub": 16,
+    "Argo Events": 5,
+    "GitOps Promoter": 5,
+    "Argo Workflows": 2
+   },
+   "lines": 2651,
+   "bytes": 76997
+  },
+  "4": {
+   "objects": 58,
+   "wrapper_kinds": {
+    "Object": 38,
+    "RepositoryFile": 7,
+    "Branch": 8,
+    "BranchProtection": 4,
+    "Repository": 1
+   },
+   "effective_kinds": {
+    "Application": 4,
+    "Secret": 5,
+    "RepositoryFile": 7,
+    "Branch": 8,
+    "BranchProtection": 4,
+    "EventBus": 1,
+    "EventSource": 3,
+    "Service": 3,
+    "Repository": 1,
+    "GitRepository": 1,
+    "Ingress": 3,
+    "PromotionStrategy": 4,
+    "Role": 3,
+    "RoleBinding": 3,
+    "ScmProvider": 1,
+    "Sensor": 3,
+    "ServiceAccount": 1,
+    "WorkflowTemplate": 3
+   },
+   "systems": {
+    "Argo CD": 4,
+    "Kubernetes core (Secret/Service/Ingress/RBAC/SA)": 18,
+    "GitHub": 20,
+    "Argo Events": 7,
+    "GitOps Promoter": 6,
+    "Argo Workflows": 3
+   },
+   "lines": 3667,
+   "bytes": 107713
+  }
+ },
+ "scaling": {
+  "N1_E2": {
+   "xsdlc_claim_lines": 26,
+   "xsdlc_claim_files": 1,
+   "rendered_objects": 30,
+   "rendered_lines": 1635,
+   "rendered_bytes": 46281,
+   "ratio_lines": 62.9
+  },
+  "N1_E3": {
+   "xsdlc_claim_lines": 33,
+   "xsdlc_claim_files": 1,
+   "rendered_objects": 44,
+   "rendered_lines": 2651,
+   "rendered_bytes": 76997,
+   "ratio_lines": 80.3
+  },
+  "N1_E4": {
+   "xsdlc_claim_lines": 40,
+   "xsdlc_claim_files": 1,
+   "rendered_objects": 58,
+   "rendered_lines": 3667,
+   "rendered_bytes": 107713,
+   "ratio_lines": 91.7
+  },
+  "N5_E2": {
+   "xsdlc_claim_lines": 130,
+   "xsdlc_claim_files": 5,
+   "rendered_objects": 150,
+   "rendered_lines": 8175,
+   "rendered_bytes": 231405,
+   "ratio_lines": 62.9
+  },
+  "N5_E3": {
+   "xsdlc_claim_lines": 165,
+   "xsdlc_claim_files": 5,
+   "rendered_objects": 220,
+   "rendered_lines": 13255,
+   "rendered_bytes": 384985,
+   "ratio_lines": 80.3
+  },
+  "N5_E4": {
+   "xsdlc_claim_lines": 200,
+   "xsdlc_claim_files": 5,
+   "rendered_objects": 290,
+   "rendered_lines": 18335,
+   "rendered_bytes": 538565,
+   "ratio_lines": 91.7
+  },
+  "N10_E2": {
+   "xsdlc_claim_lines": 260,
+   "xsdlc_claim_files": 10,
+   "rendered_objects": 300,
+   "rendered_lines": 16350,
+   "rendered_bytes": 462810,
+   "ratio_lines": 62.9
+  },
+  "N10_E3": {
+   "xsdlc_claim_lines": 330,
+   "xsdlc_claim_files": 10,
+   "rendered_objects": 440,
+   "rendered_lines": 26510,
+   "rendered_bytes": 769970,
+   "ratio_lines": 80.3
+  },
+  "N10_E4": {
+   "xsdlc_claim_lines": 400,
+   "xsdlc_claim_files": 10,
+   "rendered_objects": 580,
+   "rendered_lines": 36670,
+   "rendered_bytes": 1077130,
+   "ratio_lines": 91.7
+  },
+  "N20_E2": {
+   "xsdlc_claim_lines": 520,
+   "xsdlc_claim_files": 20,
+   "rendered_objects": 600,
+   "rendered_lines": 32700,
+   "rendered_bytes": 925620,
+   "ratio_lines": 62.9
+  },
+  "N20_E3": {
+   "xsdlc_claim_lines": 660,
+   "xsdlc_claim_files": 20,
+   "rendered_objects": 880,
+   "rendered_lines": 53020,
+   "rendered_bytes": 1539940,
+   "ratio_lines": 80.3
+  },
+  "N20_E4": {
+   "xsdlc_claim_lines": 800,
+   "xsdlc_claim_files": 20,
+   "rendered_objects": 1160,
+   "rendered_lines": 73340,
+   "rendered_bytes": 2154260,
+   "ratio_lines": 91.7
+  }
+ },
+ "maintenance": {
+  "add_env_3_to_4": {
+   "xsdlc_lines_added": 7,
+   "xsdlc_lines_removed": 0,
+   "xsdlc_files": 1,
+   "manual_lines_added": 1024,
+   "manual_lines_removed": 5,
+   "manual_objects": {
+    "new": 14,
+    "removed": 0,
+    "modified": 11
+   }
+  },
+  "change_P95_2s_to_500ms": {
+   "xsdlc_lines_added": 1,
+   "xsdlc_lines_removed": 1,
+   "xsdlc_files": 1,
+   "manual_lines_added": 1,
+   "manual_lines_removed": 1,
+   "manual_objects": {
+    "new": 0,
+    "removed": 0,
+    "modified": 1
+   }
+  },
+  "rename_api_perfect-api_to_orders-api": {
+   "xsdlc_lines_added": 2,
+   "xsdlc_lines_removed": 2,
+   "xsdlc_files": 1,
+   "manual_lines_added": 540,
+   "manual_lines_removed": 540,
+   "manual_objects": {
+    "new": 44,
+    "removed": 44,
+    "modified": 0
+   }
+  }
+ }
+}

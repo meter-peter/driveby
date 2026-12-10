@@ -188,6 +188,9 @@ type Operation struct {
 	Responses   map[string]*Response
 
 	Security []SecurityRequirement
+	// SecurityDeclared is true when the operation declares its own security
+	// requirements, including an explicit empty list (a public operation).
+	SecurityDeclared bool
 }
 
 // PathItem groups operations and parameters for a single path.

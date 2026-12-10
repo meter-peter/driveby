@@ -52,11 +52,13 @@ func (p *P005Security) Check(_ context.Context, doc spec.APISpec, mode types.Val
 	if mode != types.ValidationModeMinimal {
 		// Check 3: Operation-level security is defined
 		var missingAuth []string
-		for path, pathItem := range doc.Paths() {
+		for _, kv := range spec.Sorted(doc.Paths()) {
+			path, pathItem := kv.Key, kv.Value
 			if pathItem == nil || pathItem.Operations == nil {
 				continue
 			}
-			for method, op := range pathItem.Operations {
+			for _, kv := range spec.Sorted(pathItem.Operations) {
+				method, op := kv.Key, kv.Value
 				if op == nil {
 					continue
 				}
@@ -75,7 +77,8 @@ func (p *P005Security) Check(_ context.Context, doc spec.APISpec, mode types.Val
 		// Check 4: OAuth2 scopes are documented
 		hasOAuth := false
 		oauthScopesOK := true
-		for name, sc := range schemes {
+		for _, kv := range spec.Sorted(schemes) {
+			name, sc := kv.Key, kv.Value
 			if sc.Type == "oauth2" || sc.Type == "openIdConnect" {
 				hasOAuth = true
 				// For OAuth2/OIDC schemes, scopes should appear in at least one security requirement.
@@ -94,7 +97,8 @@ func (p *P005Security) Check(_ context.Context, doc spec.APISpec, mode types.Val
 
 		// Check 5: API keys are properly described
 		apiKeyIssues := []string{}
-		for name, sc := range schemes {
+		for _, kv := range spec.Sorted(schemes) {
+			name, sc := kv.Key, kv.Value
 			if sc.Type == "apiKey" && strings.TrimSpace(sc.Description) == "" {
 				apiKeyIssues = append(apiKeyIssues, name)
 			}
@@ -108,7 +112,8 @@ func (p *P005Security) Check(_ context.Context, doc spec.APISpec, mode types.Val
 
 		// Check 6: Authentication headers are specified
 		headerIssues := []string{}
-		for name, sc := range schemes {
+		for _, kv := range spec.Sorted(schemes) {
+			name, sc := kv.Key, kv.Value
 			if sc.Type == "apiKey" {
 				if strings.TrimSpace(sc.Name) == "" || strings.TrimSpace(sc.In) == "" {
 					headerIssues = append(headerIssues, name)
@@ -148,7 +153,8 @@ func (p *P005Security) Check(_ context.Context, doc spec.APISpec, mode types.Val
 
 	if !allPassed {
 		var failed []string
-		for check, passed := range checks {
+		for _, kv := range spec.Sorted(checks) {
+			check, passed := kv.Key, kv.Value
 			if !passed {
 				failed = append(failed, fmt.Sprintf("%s: %s", check, messages[check]))
 			}
@@ -170,11 +176,13 @@ func schemeReferencedWithScopes(name string, globalSec []spec.SecurityRequiremen
 			return true
 		}
 	}
-	for _, pi := range doc.Paths() {
+	for _, kv := range spec.Sorted(doc.Paths()) {
+		pi := kv.Value
 		if pi == nil || pi.Operations == nil {
 			continue
 		}
-		for _, op := range pi.Operations {
+		for _, kv := range spec.Sorted(pi.Operations) {
+			op := kv.Value
 			if op == nil {
 				continue
 			}
@@ -202,20 +210,18 @@ func collectInconsistentRefs(schemes map[string]*spec.SecurityScheme, globalSec 
 		}
 	}
 	check(globalSec)
-	for _, pi := range doc.Paths() {
+	for _, kv := range spec.Sorted(doc.Paths()) {
+		pi := kv.Value
 		if pi == nil || pi.Operations == nil {
 			continue
 		}
-		for _, op := range pi.Operations {
+		for _, kv := range spec.Sorted(pi.Operations) {
+			op := kv.Value
 			if op == nil {
 				continue
 			}
 			check(op.Security)
 		}
 	}
-	var out []string
-	for name := range seen {
-		out = append(out, name)
-	}
-	return out
+	return spec.SortedKeys(seen)
 }

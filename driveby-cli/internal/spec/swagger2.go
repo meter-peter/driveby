@@ -258,6 +258,7 @@ func normalizeV2Operation(method, path string, op *openapi2.Operation) *Operatio
 
 	// Security
 	if op.Security != nil {
+		result.SecurityDeclared = true
 		for _, req := range *op.Security {
 			sr := SecurityRequirement{}
 			for name, scopes := range req {

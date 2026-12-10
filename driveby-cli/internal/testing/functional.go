@@ -8,6 +8,8 @@ import (
 	"io"
 	"net/http"
 	"regexp"
+	"sort"
+	"strings"
 	"time"
 
 	"github.com/meter-peter/driveby/driveby-cli/internal/loader"
@@ -73,8 +75,17 @@ func (t *FunctionalTester) TestEndpoints(ctx context.Context) (*types.Validation
 		Passed:    allSuccess,
 		Details:   endpointResult.Endpoints,
 	}
+	errorPathOnly := 0
+	for _, epVal := range endpointResult.Endpoints {
+		if epVal.Status == "success" && epVal.StatusCode >= 400 {
+			errorPathOnly++
+		}
+	}
 	if allSuccess {
-		principleResult.Message = "All documented endpoints are reachable and return documented status codes."
+		principleResult.Message = "All tested endpoints return documented status codes, declared media types and schema-conformant bodies."
+		if errorPathOnly > 0 {
+			principleResult.Message += fmt.Sprintf(" Note: %d operation(s) were exercised only on a documented error path.", errorPathOnly)
+		}
 	} else {
 		principleResult.Message = fmt.Sprintf("Some endpoints failed functional tests. Failed: %d/%d", len(failedEndpoints), len(endpointResult.Endpoints))
 		principleResult.Details = map[string]interface{}{"failed_endpoints": failedEndpoints, "all_results": endpointResult.Endpoints}
@@ -117,11 +128,11 @@ func (t *FunctionalTester) TestEndpoints(ctx context.Context) (*types.Validation
 	}
 
 	report := &types.ValidationReport{
-		Version:     t.config.Version,
-		Environment: t.config.Environment,
-		Timestamp:   time.Now(),
-		Principles:  []types.PrincipleResult{principleResult},
-		TotalChecks: 1,
+		Version:      t.config.Version,
+		Environment:  t.config.Environment,
+		Timestamp:    time.Now(),
+		Principles:   []types.PrincipleResult{principleResult},
+		TotalChecks:  1,
 		PassedChecks: 0,
 		FailedChecks: 0,
 		TestResults: &types.TestResults{
@@ -310,10 +321,8 @@ func BuildRequestBody(operation *spec.Operation) (io.Reader, error) {
 
 	// Priority 2: First of MediaType-level examples
 	if bodyData == nil && len(jsonContent.Examples) > 0 {
-		for _, ex := range jsonContent.Examples {
-			bodyData = ex
-			break
-		}
+		first := spec.SortedKeys(jsonContent.Examples)[0]
+		bodyData = jsonContent.Examples[first]
 	}
 
 	// Priority 3: Generate from schema
@@ -359,7 +368,8 @@ func GenerateExampleFromSchema(schema *spec.Schema) interface{} {
 		return []interface{}{}
 	case "object", "":
 		obj := make(map[string]interface{})
-		for name, prop := range schema.Properties {
+		for _, kv := range spec.Sorted(schema.Properties) {
+			name, prop := kv.Key, kv.Value
 			obj[name] = GenerateExampleFromSchema(prop)
 		}
 		return obj
@@ -439,114 +449,148 @@ func ValidateResponseBody(body []byte, operation *spec.Operation, statusCode int
 	return warnings
 }
 
-// validateEndpoints tests each endpoint in the API spec.
+// validateEndpoints tests each endpoint in the API spec, in a fixed order
+// (sorted by path, then method) so that repeated runs issue identical probes.
+//
+// An operation succeeds only if the status code is documented AND the response
+// conforms to the declared media type and schema. When credentials are
+// configured, each protected operation is also probed once without them; a
+// 2xx or 5xx answer to that unauthenticated probe fails the operation.
 func (t *FunctionalTester) validateEndpoints(ctx context.Context, doc spec.APISpec) (*types.EndpointValidationResult, error) {
 	result := &types.EndpointValidationResult{}
+	globalSec := doc.Security()
 
-	for path, pathItem := range doc.Paths() {
+	for _, kv := range spec.Sorted(doc.Paths()) {
+		path, pathItem := kv.Key, kv.Value
 		if pathItem == nil || pathItem.Operations == nil {
 			continue
 		}
-		for method, operation := range pathItem.Operations {
+		for _, method := range methodOrder(pathItem.Operations) {
+			operation := pathItem.Operations[method]
 			if operation == nil || operation.Deprecated {
 				continue
 			}
-
-			// Substitute path parameters with concrete values
-			resolvedPath := SubstitutePathParams(path, operation)
-			url := fmt.Sprintf("%s%s", t.config.BaseURL, resolvedPath)
-
-			// Build request body for POST/PUT/PATCH
-			body, err := BuildRequestBody(operation)
-			if err != nil {
-				result.Endpoints = append(result.Endpoints, types.EndpointValidation{
-					Method: method,
-					Path:   path,
-					Status: "error",
-					Errors: []string{fmt.Sprintf("Failed to build request body: %v", err)},
-				})
-				continue
-			}
-
-			req, err := http.NewRequestWithContext(ctx, method, url, body)
-			if err != nil {
-				result.Endpoints = append(result.Endpoints, types.EndpointValidation{
-					Method: method,
-					Path:   path,
-					Status: "error",
-					Errors: []string{fmt.Sprintf("Failed to create request: %v", err)},
-				})
-				continue
-			}
-
-			// Add authentication if configured
-			if t.config.Auth != nil {
-				if err := AddAuthHeaders(req, t.config.Auth); err != nil {
-					result.Endpoints = append(result.Endpoints, types.EndpointValidation{
-						Method: method,
-						Path:   path,
-						Status: "error",
-						Errors: []string{fmt.Sprintf("Failed to add authentication: %v", err)},
-					})
-					continue
+			validation := t.probe(ctx, path, method, operation, true)
+			// The unauthenticated probe runs whatever the outcome of the
+			// authenticated one (except when that was skipped or errored), so
+			// an auth bypass is reported even if other findings exist.
+			if validation.Status != "skipped" && validation.Status != "error" && t.config.Auth != nil && requiresAuth(operation, globalSec) {
+				neg := t.probe(ctx, path, method, operation, false)
+				switch {
+				case neg.Status == "error":
+					validation.Errors = append(validation.Errors, "note: unauthenticated probe failed: "+strings.Join(neg.Errors, "; "))
+				case neg.StatusCode >= 200 && neg.StatusCode < 300:
+					validation.Status = "failed"
+					validation.Errors = append(validation.Errors, fmt.Sprintf("Protected operation accepts an unauthenticated request (HTTP %d)", neg.StatusCode))
+				case neg.StatusCode >= 500:
+					validation.Status = "failed"
+					validation.Errors = append(validation.Errors, fmt.Sprintf("Protected operation answers an unauthenticated request with a server error (HTTP %d) instead of 401/403", neg.StatusCode))
+				case neg.StatusCode != 401 && neg.StatusCode != 403:
+					validation.Errors = append(validation.Errors, fmt.Sprintf("note: unauthenticated request answered with HTTP %d rather than 401/403", neg.StatusCode))
 				}
 			}
-
-			req.Header.Set("Accept", "application/json")
-			req.Header.Set("Content-Type", "application/json")
-
-			startTime := time.Now()
-			resp, err := t.doWithRetry(req)
-			responseTime := time.Since(startTime)
-
-			validation := types.EndpointValidation{
-				Method:       method,
-				Path:         path,
-				ResponseTime: responseTime,
-			}
-
-			if err != nil {
-				validation.Status = "error"
-				validation.Errors = []string{fmt.Sprintf("Request failed: %v", err)}
-			} else {
-				// Ensure response body is closed
-				respBody, err := io.ReadAll(resp.Body)
-				resp.Body.Close()
-				if err != nil {
-					validation.Status = "error"
-					validation.Errors = []string{fmt.Sprintf("Failed to read response body: %v", err)}
-				} else {
-					validation.StatusCode = resp.StatusCode
-					validation.ResponseBody = respBody
-
-					// Auth-awareness: if we got 401 without auth config, mark as skipped
-					if resp.StatusCode == 401 && t.config.Auth == nil {
-						validation.Status = "skipped"
-						validation.Errors = []string{"Endpoint requires authentication (got 401 without auth config)"}
-					} else if operation.Responses != nil {
-						// Check if status code is documented
-						if _, documented := operation.Responses[fmt.Sprintf("%d", resp.StatusCode)]; documented {
-							validation.Status = "success"
-
-							// Response schema validation for successful responses
-							warnings := ValidateResponseBody(respBody, operation, resp.StatusCode)
-							if len(warnings) > 0 {
-								validation.Errors = append(validation.Errors, warnings...)
-							}
-						} else {
-							validation.Status = "warning"
-							validation.Errors = []string{fmt.Sprintf("Status code %d is not documented in the OpenAPI spec", resp.StatusCode)}
-						}
-					} else {
-						validation.Status = "warning"
-						validation.Errors = []string{fmt.Sprintf("Status code %d is not documented in the OpenAPI spec", resp.StatusCode)}
-					}
-				}
-			}
-
 			result.Endpoints = append(result.Endpoints, validation)
 		}
 	}
 
 	return result, nil
+}
+
+// methodOrder returns the methods of a path in a fixed order that runs safe
+// methods first and destructive ones last (GET, HEAD, OPTIONS, POST, PUT,
+// PATCH, DELETE, then any other method alphabetically), so that a DELETE does
+// not remove a resource before the other operations on the same path use it.
+func methodOrder(ops map[string]*spec.Operation) []string {
+	rank := map[string]int{"GET": 0, "HEAD": 1, "OPTIONS": 2, "POST": 3, "PUT": 4, "PATCH": 5, "DELETE": 6}
+	keys := spec.SortedKeys(ops)
+	sort.SliceStable(keys, func(i, j int) bool {
+		ri, ok := rank[strings.ToUpper(keys[i])]
+		if !ok {
+			ri = 7
+		}
+		rj, ok := rank[strings.ToUpper(keys[j])]
+		if !ok {
+			rj = 7
+		}
+		return ri < rj
+	})
+	return keys
+}
+
+// probe sends one specification-derived request and classifies the response.
+func (t *FunctionalTester) probe(ctx context.Context, path, method string, operation *spec.Operation, withAuth bool) types.EndpointValidation {
+	validation := types.EndpointValidation{Method: method, Path: path}
+
+	resolvedPath := SubstitutePathParams(path, operation)
+	url := fmt.Sprintf("%s%s", t.config.BaseURL, resolvedPath)
+
+	body, err := BuildRequestBody(operation)
+	if err != nil {
+		validation.Status = "error"
+		validation.Errors = []string{fmt.Sprintf("Failed to build request body: %v", err)}
+		return validation
+	}
+	req, err := http.NewRequestWithContext(ctx, method, url, body)
+	if err != nil {
+		validation.Status = "error"
+		validation.Errors = []string{fmt.Sprintf("Failed to create request: %v", err)}
+		return validation
+	}
+	if withAuth && t.config.Auth != nil {
+		if err := AddAuthHeaders(req, t.config.Auth); err != nil {
+			validation.Status = "error"
+			validation.Errors = []string{fmt.Sprintf("Failed to add authentication: %v", err)}
+			return validation
+		}
+	}
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("Content-Type", "application/json")
+
+	startTime := time.Now()
+	resp, err := t.doWithRetry(req)
+	validation.ResponseTime = time.Since(startTime)
+	if err != nil {
+		validation.Status = "error"
+		validation.Errors = []string{fmt.Sprintf("Request failed: %v", err)}
+		return validation
+	}
+	respBody, err := io.ReadAll(resp.Body)
+	resp.Body.Close()
+	if err != nil {
+		validation.Status = "error"
+		validation.Errors = []string{fmt.Sprintf("Failed to read response body: %v", err)}
+		return validation
+	}
+	validation.StatusCode = resp.StatusCode
+	validation.ResponseBody = respBody
+
+	if !withAuth {
+		validation.Status = "probe"
+		return validation
+	}
+
+	// No credentials configured and the API demands them: cannot test.
+	if resp.StatusCode == 401 && t.config.Auth == nil {
+		validation.Status = "skipped"
+		validation.Errors = []string{"Endpoint requires authentication (got 401 without auth config)"}
+		return validation
+	}
+
+	if _, documented := lookupResponse(operation, resp.StatusCode); !documented {
+		validation.Status = "warning"
+		validation.Errors = []string{fmt.Sprintf("Status code %d is not documented in the OpenAPI spec", resp.StatusCode)}
+		return validation
+	}
+
+	violations := CheckResponseConformance(operation, resp.StatusCode, resp.Header.Get("Content-Type"), respBody)
+	if len(violations) > 0 {
+		validation.Status = "failed"
+		validation.Errors = append(validation.Errors, violations...)
+		return validation
+	}
+	validation.Status = "success"
+	if resp.StatusCode >= 400 {
+		validation.Errors = append(validation.Errors, fmt.Sprintf("note: only a documented error response (HTTP %d) was exercised; the success path was not tested", resp.StatusCode))
+	}
+	return validation
 }

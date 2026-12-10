@@ -1,0 +1,5915 @@
+{
+ "baseline": {
+  "kind": "control",
+  "spec": "results/per-check-injection/_baseline/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:168853) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 142,
+   "by_severity": {
+    "warn": 38,
+    "error": 51,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "status": "passed",
+   "exit_code": 0,
+   "passed": 6,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {},
+   "summary": {
+    "CriticalIssues": 0,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": null,
+    "FailedTags": null,
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    698.7,
+    [
+     700.7,
+     698.7,
+     677.0
+    ]
+   ],
+   "vacuum": [
+    43.4,
+    [
+     43.4,
+     43.0,
+     48.4
+    ]
+   ],
+   "vacuum_hard": [
+    44.3,
+    [
+     43.0,
+     44.3,
+     47.2
+    ]
+   ],
+   "driveby": [
+    12.0,
+    [
+     12.0,
+     12.4,
+     9.9
+    ]
+   ]
+  }
+ },
+ "p001-duplicate-opid": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p001-duplicate-opid/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:169058) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 30,
+   "by_severity": {
+    "warn": 15,
+    "error": 15
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "operation-operationId-unique": 1,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "operation-operationId-unique": {
+     "error": 1
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 80,
+   "by_severity": {
+    "warn": 26,
+    "error": 1,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "operation-operationId-unique": 1,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "operation-operationId-unique": {
+     "error": 1
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 143,
+   "by_severity": {
+    "warn": 38,
+    "error": 52,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "operation-operationId-unique": 1,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "operation-operationId-unique": {
+     "error": 1
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": false,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [
+     "No duplicate operationIds",
+     "Specification structure is valid"
+    ],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P001": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Specification"
+    ],
+    "FailedTags": [
+     "openapi",
+     "specification",
+     "compliance"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    809.7,
+    [
+     809.7,
+     868.1,
+     771.0
+    ]
+   ],
+   "vacuum": [
+    51.2,
+    [
+     51.3,
+     51.2,
+     47.0
+    ]
+   ],
+   "vacuum_hard": [
+    54.0,
+    [
+     54.0,
+     68.8,
+     51.8
+    ]
+   ],
+   "driveby": [
+    11.5,
+    [
+     12.0,
+     11.5,
+     11.3
+    ]
+   ]
+  }
+ },
+ "p001-invalid-method": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p001-invalid-method/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:169394) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 14,
+    "error": 15
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 8,
+    "oas3-schema": 4,
+    "oas3-valid-media-example": 7,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 8
+    },
+    "oas3-schema": {
+     "error": 4
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 25,
+    "info": 53,
+    "error": 1
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 8,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas3-schema": 1,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 8
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas3-schema": {
+     "error": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 137,
+   "by_severity": {
+    "warn": 36,
+    "error": 48,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 8,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 8,
+    "owasp-rate-limit": 27,
+    "description-duplication": 50,
+    "oas3-schema": 1,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 8
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 8
+    },
+    "owasp-rate-limit": {
+     "error": 27
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas3-schema": {
+     "error": 1
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": false,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [
+     "Specification structure is valid"
+    ],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P001": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Specification"
+    ],
+    "FailedTags": [
+     "openapi",
+     "specification",
+     "compliance"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    822.9,
+    [
+     889.9,
+     814.8,
+     822.9
+    ]
+   ],
+   "vacuum": [
+    50.2,
+    [
+     42.2,
+     50.2,
+     54.2
+    ]
+   ],
+   "vacuum_hard": [
+    54.0,
+    [
+     54.0,
+     78.1,
+     47.9
+    ]
+   ],
+   "driveby": [
+    9.7,
+    [
+     12.8,
+     9.7,
+     9.5
+    ]
+   ]
+  }
+ },
+ "p002-strip-descriptions": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p002-strip-descriptions/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:169889) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 38,
+   "by_severity": {
+    "warn": 24,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-description": 9,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-description": {
+     "warn": 9
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 95,
+   "by_severity": {
+    "warn": 42,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-description": 9,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "component-description": 7,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-description": {
+     "warn": 9
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "component-description": {
+     "warn": 7
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 158,
+   "by_severity": {
+    "warn": 54,
+    "error": 51,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-description": 9,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "component-description": 7,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-description": {
+     "warn": 9
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "component-description": {
+     "warn": 7
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 4,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": false,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": false
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [
+     "All enums have descriptions",
+     "All operations have clear summaries",
+     "All operations have detailed descriptions",
+     "All schemas have descriptions"
+    ],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": [
+     "Deprecation notices are present"
+    ]
+   },
+   "severity_of_failed": {
+    "P002": "critical",
+    "P008": "warning"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 1,
+    "Info": 0,
+    "Categories": [
+     "Documentation",
+     "Versioning"
+    ],
+    "FailedTags": [
+     "quality",
+     "usability",
+     "versioning",
+     "compatibility",
+     "lifecycle",
+     "documentation"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    1469.2,
+    [
+     877.7,
+     1469.2,
+     1829.9
+    ]
+   ],
+   "vacuum": [
+    92.4,
+    [
+     92.4,
+     82.8,
+     97.9
+    ]
+   ],
+   "vacuum_hard": [
+    92.7,
+    [
+     92.7,
+     87.5,
+     96.6
+    ]
+   ],
+   "driveby": [
+    17.6,
+    [
+     21.0,
+     17.6,
+     15.9
+    ]
+   ]
+  }
+ },
+ "p002-strip-examples": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p002-strip-examples/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:170284) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 18,
+   "by_severity": {
+    "warn": 15,
+    "error": 3
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-schema": 3,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 133,
+   "by_severity": {
+    "warn": 80,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-missing-example": 54,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-missing-example": {
+     "warn": 54
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 196,
+   "by_severity": {
+    "warn": 92,
+    "error": 51,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "oas3-missing-example": 54,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-missing-example": {
+     "warn": 54
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": false,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [
+     "All request/response bodies have examples"
+    ],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P002": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Documentation"
+    ],
+    "FailedTags": [
+     "documentation",
+     "quality",
+     "usability"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    1236.5,
+    [
+     1233.2,
+     1236.5,
+     1366.6
+    ]
+   ],
+   "vacuum": [
+    71.2,
+    [
+     66.2,
+     73.0,
+     71.2
+    ]
+   ],
+   "vacuum_hard": [
+    69.5,
+    [
+     69.5,
+     65.8,
+     194.5
+    ]
+   ],
+   "driveby": [
+    19.3,
+    [
+     20.8,
+     16.0,
+     19.3
+    ]
+   ]
+  }
+ },
+ "p002-strip-contact": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p002-strip-contact/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:170781) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 30,
+   "by_severity": {
+    "warn": 16,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "info-contact": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "info-contact": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 144,
+   "by_severity": {
+    "warn": 38,
+    "info": 55,
+    "error": 51
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "info-contact": 1,
+    "info-license": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "info-contact": {
+     "info": 1
+    },
+    "info-license": {
+     "info": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": false,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [
+     "Contact information is provided",
+     "License information is provided"
+    ],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P002": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Documentation"
+    ],
+    "FailedTags": [
+     "documentation",
+     "quality",
+     "usability"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    2081.3,
+    [
+     1563.1,
+     2081.3,
+     3090.9
+    ]
+   ],
+   "vacuum": [
+    99.6,
+    [
+     75.1,
+     102.9,
+     99.6
+    ]
+   ],
+   "vacuum_hard": [
+    91.4,
+    [
+     81.0,
+     91.4,
+     118.4
+    ]
+   ],
+   "driveby": [
+    77.7,
+    [
+     44.0,
+     81.3,
+     77.7
+    ]
+   ]
+  }
+ },
+ "p003-strip-4xx-5xx": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p003-strip-4xx-5xx/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:171488) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 50,
+   "by_severity": {
+    "warn": 26,
+    "info": 24
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 21,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 21
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 125,
+   "by_severity": {
+    "warn": 72,
+    "error": 29,
+    "info": 24
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "operation-4xx-response": 9,
+    "owasp-define-error-responses-401": 9,
+    "owasp-define-error-responses-429": 9,
+    "owasp-define-error-responses-500": 9,
+    "owasp-define-error-validation": 9,
+    "owasp-rate-limit": 9,
+    "description-duplication": 21,
+    "oas-missing-type": 3,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "operation-4xx-response": {
+     "warn": 9
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 9
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-define-error-responses-500": {
+     "warn": 9
+    },
+    "owasp-define-error-validation": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 9
+    },
+    "description-duplication": {
+     "info": 21
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": false,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [
+     "All operations document 4xx error responses",
+     "All operations document 5xx error responses"
+    ],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P003": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Error Handling"
+    ],
+    "FailedTags": [
+     "responses",
+     "standards",
+     "errors"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    1545.9,
+    [
+     1545.9,
+     1715.2,
+     1256.0
+    ]
+   ],
+   "vacuum": [
+    87.9,
+    [
+     73.3,
+     197.1,
+     87.9
+    ]
+   ],
+   "vacuum_hard": [
+    92.0,
+    [
+     92.0,
+     120.0,
+     89.3
+    ]
+   ],
+   "driveby": [
+    13.3,
+    [
+     12.9,
+     13.3,
+     17.3
+    ]
+   ]
+  }
+ },
+ "p003-strip-shared-responses": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p003-strip-shared-responses/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:172109) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 24,
+   "by_severity": {
+    "warn": 10,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 70,
+   "by_severity": {
+    "warn": 21,
+    "info": 49
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 46,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 46
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 133,
+   "by_severity": {
+    "warn": 33,
+    "error": 51,
+    "info": 49
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 46,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 46
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": false,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [
+     "Common error responses are defined in components"
+    ],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P003": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Error Handling"
+    ],
+    "FailedTags": [
+     "errors",
+     "responses",
+     "standards"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    2106.8,
+    [
+     2106.8,
+     1903.8,
+     2262.5
+    ]
+   ],
+   "vacuum": [
+    106.7,
+    [
+     106.7,
+     103.4,
+     112.0
+    ]
+   ],
+   "vacuum_hard": [
+    105.0,
+    [
+     97.3,
+     105.0,
+     114.4
+    ]
+   ],
+   "driveby": [
+    19.4,
+    [
+     19.4,
+     21.2,
+     16.7
+    ]
+   ]
+  }
+ },
+ "p004-untype-request-bodies": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p004-untype-request-bodies/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:172999) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 80,
+   "by_severity": {
+    "warn": 26,
+    "info": 54
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 4,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 4
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 143,
+   "by_severity": {
+    "warn": 38,
+    "error": 51,
+    "info": 54
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 4,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 4
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": false,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [
+     "All schemas specify data types"
+    ],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P004": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Schema"
+    ],
+    "FailedTags": [
+     "schema",
+     "validation",
+     "request"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    1470.0,
+    [
+     1661.7,
+     1323.3,
+     1470.0
+    ]
+   ],
+   "vacuum": [
+    85.9,
+    [
+     85.9,
+     81.9,
+     99.2
+    ]
+   ],
+   "vacuum_hard": [
+    100.0,
+    [
+     100.0,
+     99.5,
+     107.6
+    ]
+   ],
+   "driveby": [
+    22.6,
+    [
+     22.8,
+     22.6,
+     17.0
+    ]
+   ]
+  }
+ },
+ "p004-strip-constraints": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p004-strip-constraints/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:173728) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 144,
+   "by_severity": {
+    "warn": 38,
+    "error": 53,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 19,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 19
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": false,
+   "exit": 2,
+   "err": "{\"level\":\"info\",\"msg\":\"[loader] Successfully loaded OpenAPI spec from: /home/meter-peter/development/driveby/results/per-check-injection/p004-strip-constraints/openapi.json\",\"time\":\"2026-12-10T20:25:1"
+  },
+  "latency_ms": {
+   "spectral": [
+    1428.1,
+    [
+     1823.3,
+     1428.1,
+     1390.4
+    ]
+   ],
+   "vacuum": [
+    97.0,
+    [
+     90.1,
+     97.0,
+     107.1
+    ]
+   ],
+   "vacuum_hard": [
+    125.2,
+    [
+     115.3,
+     125.2,
+     128.5
+    ]
+   ],
+   "driveby": [
+    23.6,
+    [
+     23.6,
+     25.8,
+     19.9
+    ]
+   ]
+  }
+ },
+ "p005-strip-security-schemes": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p005-strip-security-schemes/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:174498) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 47,
+   "by_severity": {
+    "warn": 33,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-operation-security-defined": 18,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-operation-security-defined": {
+     "warn": 18
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 97,
+   "by_severity": {
+    "warn": 26,
+    "error": 18,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "oas3-operation-security-defined": 18,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "oas3-operation-security-defined": {
+     "error": 18
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 159,
+   "by_severity": {
+    "warn": 38,
+    "error": 68,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "oas3-operation-security-defined": 18,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "oas3-operation-security-defined": {
+     "error": 18
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": false,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [
+     "Security requirements are consistent",
+     "Security schemes are defined"
+    ],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P005": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Security"
+    ],
+    "FailedTags": [
+     "authentication",
+     "authorization",
+     "security"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    1328.8,
+    [
+     2007.0,
+     1328.8,
+     1295.6
+    ]
+   ],
+   "vacuum": [
+    85.6,
+    [
+     74.7,
+     94.9,
+     85.6
+    ]
+   ],
+   "vacuum_hard": [
+    72.4,
+    [
+     83.8,
+     72.4,
+     65.1
+    ]
+   ],
+   "driveby": [
+    16.8,
+    [
+     16.8,
+     13.8,
+     17.5
+    ]
+   ]
+  }
+ },
+ "p005-strip-global-security": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p005-strip-global-security/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:175638) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 143,
+   "by_severity": {
+    "warn": 38,
+    "error": 51,
+    "info": 54
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-protection-global-safe": 1,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-protection-global-safe": {
+     "info": 1
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": false,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [
+     "Global security requirements are set",
+     "Operation-level security is defined"
+    ],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P005": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Security"
+    ],
+    "FailedTags": [
+     "security",
+     "authentication",
+     "authorization"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    903.1,
+    [
+     903.1,
+     949.9,
+     869.6
+    ]
+   ],
+   "vacuum": [
+    56.9,
+    [
+     54.1,
+     56.9,
+     66.6
+    ]
+   ],
+   "vacuum_hard": [
+    57.9,
+    [
+     60.6,
+     57.9,
+     55.7
+    ]
+   ],
+   "driveby": [
+    13.4,
+    [
+     14.8,
+     13.4,
+     12.5
+    ]
+   ]
+  }
+ },
+ "p005-strip-op-security": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p005-strip-op-security/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:175913) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 142,
+   "by_severity": {
+    "warn": 38,
+    "error": 51,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "status": "passed",
+   "exit_code": 0,
+   "passed": 6,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {},
+   "summary": {
+    "CriticalIssues": 0,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": null,
+    "FailedTags": null,
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    1037.7,
+    [
+     861.4,
+     1168.8,
+     1037.7
+    ]
+   ],
+   "vacuum": [
+    60.1,
+    [
+     55.7,
+     60.1,
+     62.4
+    ]
+   ],
+   "vacuum_hard": [
+    74.5,
+    [
+     66.5,
+     74.5,
+     77.7
+    ]
+   ],
+   "driveby": [
+    16.2,
+    [
+     16.2,
+     15.6,
+     16.2
+    ]
+   ]
+  }
+ },
+ "p008-invalid-version": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p008-invalid-version/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:176431) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 142,
+   "by_severity": {
+    "warn": 38,
+    "error": 51,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "status": "passed",
+   "exit_code": 0,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": false
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": [
+     "Version follows semantic versioning"
+    ]
+   },
+   "severity_of_failed": {
+    "P008": "warning"
+   },
+   "summary": {
+    "CriticalIssues": 0,
+    "Warnings": 1,
+    "Info": 0,
+    "Categories": [
+     "Versioning"
+    ],
+    "FailedTags": [
+     "versioning",
+     "compatibility",
+     "lifecycle"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    909.8,
+    [
+     869.7,
+     913.2,
+     909.8
+    ]
+   ],
+   "vacuum": [
+    58.1,
+    [
+     53.9,
+     60.1,
+     58.1
+    ]
+   ],
+   "vacuum_hard": [
+    60.0,
+    [
+     51.2,
+     60.0,
+     61.8
+    ]
+   ],
+   "driveby": [
+    11.6,
+    [
+     15.7,
+     11.2,
+     11.6
+    ]
+   ]
+  }
+ },
+ "p008-strip-strategy-doc": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p008-strip-strategy-doc/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:176760) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 142,
+   "by_severity": {
+    "warn": 38,
+    "error": 51,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "status": "passed",
+   "exit_code": 0,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": false
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": [
+     "Versioning strategy is documented"
+    ]
+   },
+   "severity_of_failed": {
+    "P008": "warning"
+   },
+   "summary": {
+    "CriticalIssues": 0,
+    "Warnings": 1,
+    "Info": 0,
+    "Categories": [
+     "Versioning"
+    ],
+    "FailedTags": [
+     "compatibility",
+     "lifecycle",
+     "versioning"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    873.6,
+    [
+     873.6,
+     838.3,
+     960.9
+    ]
+   ],
+   "vacuum": [
+    58.7,
+    [
+     52.7,
+     58.7,
+     66.9
+    ]
+   ],
+   "vacuum_hard": [
+    65.4,
+    [
+     59.4,
+     71.7,
+     65.4
+    ]
+   ],
+   "driveby": [
+    13.7,
+    [
+     13.3,
+     15.2,
+     13.7
+    ]
+   ]
+  }
+ },
+ "p009-strip-param-examples": {
+  "kind": "single",
+  "spec": "results/per-check-injection/p009-strip-param-examples/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:177005) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 142,
+   "by_severity": {
+    "warn": 38,
+    "error": 51,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "status": "passed",
+   "exit_code": 0,
+   "passed": 6,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {},
+   "summary": {
+    "CriticalIssues": 0,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": null,
+    "FailedTags": null,
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    884.0,
+    [
+     851.2,
+     884.0,
+     916.4
+    ]
+   ],
+   "vacuum": [
+    52.0,
+    [
+     49.9,
+     52.0,
+     57.7
+    ]
+   ],
+   "vacuum_hard": [
+    57.0,
+    [
+     56.3,
+     61.1,
+     57.0
+    ]
+   ],
+   "driveby": [
+    14.5,
+    [
+     15.3,
+     14.5,
+     11.0
+    ]
+   ]
+  }
+ },
+ "_combo_pair_43809": {
+  "kind": "combo",
+  "spec": "results/per-check-injection/_combo_pair_43809/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:177227) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 18,
+   "by_severity": {
+    "warn": 14,
+    "error": 4
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 8,
+    "oas3-schema": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 8
+    },
+    "oas3-schema": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 128,
+   "by_severity": {
+    "warn": 74,
+    "info": 53,
+    "error": 1
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 8,
+    "oas3-missing-example": 49,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas3-schema": 1,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 8
+    },
+    "oas3-missing-example": {
+     "warn": 49
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas3-schema": {
+     "error": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 186,
+   "by_severity": {
+    "warn": 85,
+    "error": 48,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 8,
+    "oas3-missing-example": 49,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 8,
+    "owasp-rate-limit": 27,
+    "description-duplication": 50,
+    "oas3-schema": 1,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 8
+    },
+    "oas3-missing-example": {
+     "warn": 49
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 8
+    },
+    "owasp-rate-limit": {
+     "error": 27
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas3-schema": {
+     "error": 1
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 4,
+   "total": 6,
+   "principles": {
+    "P001": false,
+    "P002": false,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [
+     "Specification structure is valid"
+    ],
+    "P002": [
+     "All request/response bodies have examples"
+    ],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P001": "critical",
+    "P002": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 2,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Specification",
+     "Documentation"
+    ],
+    "FailedTags": [
+     "documentation",
+     "quality",
+     "usability",
+     "openapi",
+     "specification",
+     "compliance"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    760.7,
+    [
+     760.7,
+     753.7,
+     834.1
+    ]
+   ],
+   "vacuum": [
+    44.7,
+    [
+     44.7,
+     43.7,
+     52.7
+    ]
+   ],
+   "vacuum_hard": [
+    52.1,
+    [
+     55.1,
+     52.1,
+     50.3
+    ]
+   ],
+   "driveby": [
+    11.7,
+    [
+     11.7,
+     11.8,
+     10.4
+    ]
+   ]
+  }
+ },
+ "_combo_pair_62087": {
+  "kind": "combo",
+  "spec": "results/per-check-injection/_combo_pair_62087/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:177461) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 30,
+   "by_severity": {
+    "warn": 15,
+    "error": 15
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "operation-operationId-unique": 1,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "operation-operationId-unique": {
+     "error": 1
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 51,
+   "by_severity": {
+    "warn": 26,
+    "error": 1,
+    "info": 24
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "operation-operationId-unique": 1,
+    "description-duplication": 21,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "operation-operationId-unique": {
+     "error": 1
+    },
+    "description-duplication": {
+     "info": 21
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 126,
+   "by_severity": {
+    "warn": 72,
+    "error": 30,
+    "info": 24
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "operation-4xx-response": 9,
+    "owasp-define-error-responses-401": 9,
+    "owasp-define-error-responses-429": 9,
+    "owasp-define-error-responses-500": 9,
+    "owasp-define-error-validation": 9,
+    "owasp-rate-limit": 9,
+    "operation-operationId-unique": 1,
+    "description-duplication": 21,
+    "oas-missing-type": 3,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "operation-4xx-response": {
+     "warn": 9
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 9
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-define-error-responses-500": {
+     "warn": 9
+    },
+    "owasp-define-error-validation": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 9
+    },
+    "operation-operationId-unique": {
+     "error": 1
+    },
+    "description-duplication": {
+     "info": 21
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 4,
+   "total": 6,
+   "principles": {
+    "P001": false,
+    "P002": true,
+    "P003": false,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [
+     "No duplicate operationIds",
+     "Specification structure is valid"
+    ],
+    "P002": [],
+    "P003": [
+     "All operations document 4xx error responses",
+     "All operations document 5xx error responses"
+    ],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P001": "critical",
+    "P003": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 2,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Specification",
+     "Error Handling"
+    ],
+    "FailedTags": [
+     "responses",
+     "standards",
+     "openapi",
+     "specification",
+     "compliance",
+     "errors"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    800.5,
+    [
+     800.5,
+     812.2,
+     790.3
+    ]
+   ],
+   "vacuum": [
+    50.1,
+    [
+     47.4,
+     50.1,
+     53.1
+    ]
+   ],
+   "vacuum_hard": [
+    50.6,
+    [
+     45.7,
+     50.6,
+     55.2
+    ]
+   ],
+   "driveby": [
+    10.6,
+    [
+     9.6,
+     10.6,
+     10.8
+    ]
+   ]
+  }
+ },
+ "_combo_triple_80445": {
+  "kind": "combo",
+  "spec": "results/per-check-injection/_combo_triple_80445/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:177709) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 56,
+   "by_severity": {
+    "warn": 42,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-description": 9,
+    "operation-tag-defined": 9,
+    "oas3-operation-security-defined": 18,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-description": {
+     "warn": 9
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-operation-security-defined": {
+     "warn": 18
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 84,
+   "by_severity": {
+    "warn": 42,
+    "error": 18,
+    "info": 24
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-description": 9,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "oas3-operation-security-defined": 18,
+    "description-duplication": 21,
+    "oas-missing-type": 3,
+    "component-description": 7,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-description": {
+     "warn": 9
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "oas3-operation-security-defined": {
+     "error": 18
+    },
+    "description-duplication": {
+     "info": 21
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "component-description": {
+     "warn": 7
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 158,
+   "by_severity": {
+    "warn": 88,
+    "error": 46,
+    "info": 24
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-description": 9,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "operation-4xx-response": 9,
+    "owasp-define-error-responses-401": 9,
+    "owasp-define-error-responses-429": 9,
+    "owasp-define-error-responses-500": 9,
+    "owasp-define-error-validation": 9,
+    "owasp-rate-limit": 9,
+    "oas3-operation-security-defined": 18,
+    "description-duplication": 21,
+    "oas-missing-type": 3,
+    "component-description": 7,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-description": {
+     "warn": 9
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "operation-4xx-response": {
+     "warn": 9
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 9
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-define-error-responses-500": {
+     "warn": 9
+    },
+    "owasp-define-error-validation": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 9
+    },
+    "oas3-operation-security-defined": {
+     "error": 18
+    },
+    "description-duplication": {
+     "info": 21
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "component-description": {
+     "warn": 7
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 2,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": false,
+    "P003": false,
+    "P004": true,
+    "P005": false,
+    "P008": false
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [
+     "All enums have descriptions",
+     "All operations have clear summaries",
+     "All operations have detailed descriptions",
+     "All schemas have descriptions"
+    ],
+    "P003": [
+     "All operations document 4xx error responses",
+     "All operations document 5xx error responses"
+    ],
+    "P004": [],
+    "P005": [
+     "Security requirements are consistent",
+     "Security schemes are defined"
+    ],
+    "P008": [
+     "Deprecation notices are present"
+    ]
+   },
+   "severity_of_failed": {
+    "P002": "critical",
+    "P003": "critical",
+    "P005": "critical",
+    "P008": "warning"
+   },
+   "summary": {
+    "CriticalIssues": 3,
+    "Warnings": 1,
+    "Info": 0,
+    "Categories": [
+     "Documentation",
+     "Error Handling",
+     "Security",
+     "Versioning"
+    ],
+    "FailedTags": [
+     "authorization",
+     "versioning",
+     "compatibility",
+     "errors",
+     "responses",
+     "authentication",
+     "lifecycle",
+     "documentation",
+     "quality",
+     "usability",
+     "standards",
+     "security"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    783.4,
+    [
+     783.4,
+     770.7,
+     818.3
+    ]
+   ],
+   "vacuum": [
+    50.4,
+    [
+     49.5,
+     50.4,
+     55.2
+    ]
+   ],
+   "vacuum_hard": [
+    54.8,
+    [
+     53.8,
+     54.8,
+     58.3
+    ]
+   ],
+   "driveby": [
+    9.4,
+    [
+     13.4,
+     9.4,
+     9.3
+    ]
+   ]
+  }
+ },
+ "_combo_pair_86608": {
+  "kind": "combo",
+  "spec": "results/per-check-injection/_combo_pair_86608/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:178063) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 144,
+   "by_severity": {
+    "warn": 38,
+    "error": 53,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 19,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 19
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": false,
+   "exit": 2,
+   "err": "{\"level\":\"info\",\"msg\":\"[loader] Successfully loaded OpenAPI spec from: /home/meter-peter/development/driveby/results/per-check-injection/_combo_pair_86608/openapi.json\",\"time\":\"2026-12-10T20:25:57+02:"
+  },
+  "latency_ms": {
+   "spectral": [
+    873.9,
+    [
+     865.9,
+     873.9,
+     874.0
+    ]
+   ],
+   "vacuum": [
+    62.1,
+    [
+     59.4,
+     63.9,
+     62.1
+    ]
+   ],
+   "vacuum_hard": [
+    58.9,
+    [
+     56.8,
+     58.9,
+     60.9
+    ]
+   ],
+   "driveby": [
+    13.8,
+    [
+     14.6,
+     13.1,
+     13.8
+    ]
+   ]
+  }
+ },
+ "suite-bad-docs-api": {
+  "kind": "suite",
+  "spec": "apis/bad-docs-api/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 0,
+   "err": "(node:178348) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 1,
+   "by_severity": {
+    "warn": 1
+   },
+   "by_rule": {
+    "unrecognized-format": 1
+   },
+   "rule_severity": {
+    "unrecognized-format": {
+     "warn": 1
+    }
+   }
+  },
+  "vacuum": {
+   "ok": false,
+   "exit": 2,
+   "err": "Error: failed to parse specification '/home/meter-peter/development/driveby/apis/bad-docs-api/openapi.json'\n"
+  },
+  "vacuum_hard": {
+   "ok": false,
+   "exit": 2,
+   "err": "Error: failed to parse specification '/home/meter-peter/development/driveby/apis/bad-docs-api/openapi.json'\n"
+  },
+  "driveby": {
+   "ok": false,
+   "exit": 1,
+   "err": "{\"level\":\"error\",\"msg\":\"failed to load API spec: unsupported API specification format for: /home/meter-peter/development/driveby/apis/bad-docs-api/openapi.json (missing 'openapi' or 'swagger: \\\"2.0\\\"'"
+  },
+  "latency_ms": {
+   "spectral": [
+    809.7,
+    [
+     809.7,
+     920.8,
+     674.2
+    ]
+   ],
+   "vacuum": [
+    20.5,
+    [
+     21.9,
+     20.5,
+     19.9
+    ]
+   ],
+   "vacuum_hard": [
+    22.5,
+    [
+     22.7,
+     22.5,
+     19.2
+    ]
+   ],
+   "driveby": [
+    4.0,
+    [
+     4.4,
+     4.0,
+     3.9
+    ]
+   ]
+  }
+ },
+ "suite-no-auth-api": {
+  "kind": "suite",
+  "spec": "apis/no-auth-api/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:178667) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 155,
+   "by_severity": {
+    "warn": 38,
+    "error": 55,
+    "info": 62
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "owasp-protection-global-unsafe": 5,
+    "owasp-protection-global-unsafe-strict": 5,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "owasp-protection-global-safe": 4,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "owasp-protection-global-unsafe": {
+     "error": 5
+    },
+    "owasp-protection-global-unsafe-strict": {
+     "info": 5
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "owasp-protection-global-safe": {
+     "info": 4
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 1,
+   "err": "",
+   "status": "failed",
+   "exit_code": 1,
+   "passed": 5,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": false,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [
+     "Global security requirements are set",
+     "Operation-level security is defined",
+     "Security schemes are defined"
+    ],
+    "P008": []
+   },
+   "severity_of_failed": {
+    "P005": "critical"
+   },
+   "summary": {
+    "CriticalIssues": 1,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": [
+     "Security"
+    ],
+    "FailedTags": [
+     "security",
+     "authentication",
+     "authorization"
+    ],
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    935.9,
+    [
+     935.9,
+     862.9,
+     938.1
+    ]
+   ],
+   "vacuum": [
+    52.9,
+    [
+     54.6,
+     52.9,
+     52.9
+    ]
+   ],
+   "vacuum_hard": [
+    56.7,
+    [
+     53.8,
+     57.9,
+     56.7
+    ]
+   ],
+   "driveby": [
+    13.5,
+    [
+     13.7,
+     13.5,
+     10.9
+    ]
+   ]
+  }
+ },
+ "suite-broken-api": {
+  "kind": "suite",
+  "spec": "apis/broken-api/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:178931) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 142,
+   "by_severity": {
+    "warn": 38,
+    "error": 51,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "status": "passed",
+   "exit_code": 0,
+   "passed": 6,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {},
+   "summary": {
+    "CriticalIssues": 0,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": null,
+    "FailedTags": null,
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    882.9,
+    [
+     952.1,
+     881.7,
+     882.9
+    ]
+   ],
+   "vacuum": [
+    52.1,
+    [
+     50.0,
+     52.1,
+     58.4
+    ]
+   ],
+   "vacuum_hard": [
+    59.3,
+    [
+     58.6,
+     59.3,
+     60.1
+    ]
+   ],
+   "driveby": [
+    13.2,
+    [
+     13.3,
+     13.2,
+     12.8
+    ]
+   ]
+  }
+ },
+ "suite-slow-api": {
+  "kind": "suite",
+  "spec": "apis/slow-api/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:179214) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 142,
+   "by_severity": {
+    "warn": 38,
+    "error": 51,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "status": "passed",
+   "exit_code": 0,
+   "passed": 6,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {},
+   "summary": {
+    "CriticalIssues": 0,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": null,
+    "FailedTags": null,
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    870.5,
+    [
+     891.6,
+     853.6,
+     870.5
+    ]
+   ],
+   "vacuum": [
+    59.1,
+    [
+     59.1,
+     54.6,
+     62.2
+    ]
+   ],
+   "vacuum_hard": [
+    58.7,
+    [
+     58.7,
+     61.4,
+     58.7
+    ]
+   ],
+   "driveby": [
+    14.1,
+    [
+     14.1,
+     12.9,
+     14.3
+    ]
+   ]
+  }
+ },
+ "suite-perfect-api": {
+  "kind": "suite",
+  "spec": "apis/perfect-api/openapi.json",
+  "spectral": {
+   "ok": true,
+   "exit": 1,
+   "err": "(node:180402) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+   "n": 29,
+   "by_severity": {
+    "warn": 15,
+    "error": 14
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "oas3-valid-media-example": 7,
+    "oas3-schema": 3,
+    "oas3-valid-schema-example": 4,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "oas3-valid-media-example": {
+     "error": 7
+    },
+    "oas3-schema": {
+     "error": 3
+    },
+    "oas3-valid-schema-example": {
+     "error": 4
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 79,
+   "by_severity": {
+    "warn": 26,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "description-duplication": 50,
+    "oas-missing-type": 3,
+    "camel-case-properties": 5,
+    "oas3-unused-component": 5
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    }
+   }
+  },
+  "vacuum_hard": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "n": 142,
+   "by_severity": {
+    "warn": 38,
+    "error": 51,
+    "info": 53
+   },
+   "by_rule": {
+    "oas3-api-servers": 1,
+    "openapi-tags": 1,
+    "operation-tag-defined": 9,
+    "no-unnecessary-combinator": 6,
+    "owasp-define-error-responses-429": 9,
+    "owasp-rate-limit": 31,
+    "description-duplication": 50,
+    "owasp-define-error-validation": 1,
+    "oas-missing-type": 3,
+    "owasp-define-error-responses-401": 1,
+    "owasp-string-restricted": 17,
+    "camel-case-properties": 5,
+    "owasp-integer-format": 1,
+    "owasp-integer-limit": 1,
+    "oas3-unused-component": 5,
+    "owasp-jwt-best-practices": 1
+   },
+   "rule_severity": {
+    "oas3-api-servers": {
+     "warn": 1
+    },
+    "openapi-tags": {
+     "warn": 1
+    },
+    "operation-tag-defined": {
+     "warn": 9
+    },
+    "no-unnecessary-combinator": {
+     "warn": 6
+    },
+    "owasp-define-error-responses-429": {
+     "warn": 9
+    },
+    "owasp-rate-limit": {
+     "error": 31
+    },
+    "description-duplication": {
+     "info": 50
+    },
+    "owasp-define-error-validation": {
+     "warn": 1
+    },
+    "oas-missing-type": {
+     "info": 3
+    },
+    "owasp-define-error-responses-401": {
+     "warn": 1
+    },
+    "owasp-string-restricted": {
+     "error": 17
+    },
+    "camel-case-properties": {
+     "warn": 5
+    },
+    "owasp-integer-format": {
+     "error": 1
+    },
+    "owasp-integer-limit": {
+     "error": 1
+    },
+    "oas3-unused-component": {
+     "warn": 5
+    },
+    "owasp-jwt-best-practices": {
+     "error": 1
+    }
+   }
+  },
+  "driveby": {
+   "ok": true,
+   "exit": 0,
+   "err": "",
+   "status": "passed",
+   "exit_code": 0,
+   "passed": 6,
+   "total": 6,
+   "principles": {
+    "P001": true,
+    "P002": true,
+    "P003": true,
+    "P004": true,
+    "P005": true,
+    "P008": true
+   },
+   "failed_checks": {
+    "P001": [],
+    "P002": [],
+    "P003": [],
+    "P004": [],
+    "P005": [],
+    "P008": []
+   },
+   "severity_of_failed": {},
+   "summary": {
+    "CriticalIssues": 0,
+    "Warnings": 0,
+    "Info": 0,
+    "Categories": null,
+    "FailedTags": null,
+    "TestSummary": null
+   }
+  },
+  "latency_ms": {
+   "spectral": [
+    697.6,
+    [
+     679.3,
+     697.6,
+     723.8
+    ]
+   ],
+   "vacuum": [
+    44.2,
+    [
+     49.0,
+     43.8,
+     44.2
+    ]
+   ],
+   "vacuum_hard": [
+    45.5,
+    [
+     45.5,
+     47.0,
+     42.9
+    ]
+   ],
+   "driveby": [
+    11.9,
+    [
+     12.0,
+     11.8,
+     11.9
+    ]
+   ]
+  }
+ }
+}

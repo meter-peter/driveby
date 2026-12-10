@@ -32,11 +32,13 @@ func (p *P009TestReadiness) Check(_ context.Context, doc spec.APISpec, _ types.V
 	issues := make(map[string][]string)
 	var warnings []string
 
-	for path, pathItem := range doc.Paths() {
+	for _, kv := range spec.Sorted(doc.Paths()) {
+		path, pathItem := kv.Key, kv.Value
 		if pathItem == nil || pathItem.Operations == nil {
 			continue
 		}
-		for method, operation := range pathItem.Operations {
+		for _, kv := range spec.Sorted(pathItem.Operations) {
+			method, operation := kv.Key, kv.Value
 			if operation == nil {
 				continue
 			}
@@ -74,7 +76,8 @@ func (p *P009TestReadiness) Check(_ context.Context, doc spec.APISpec, _ types.V
 
 			// Check request bodies have examples or typed schema properties
 			if operation.RequestBody != nil && operation.RequestBody.Content != nil {
-				for contentType, media := range operation.RequestBody.Content {
+				for _, kv := range spec.Sorted(operation.RequestBody.Content) {
+					contentType, media := kv.Key, kv.Value
 					if media == nil {
 						continue
 					}
@@ -92,7 +95,8 @@ func (p *P009TestReadiness) Check(_ context.Context, doc spec.APISpec, _ types.V
 
 			// Check 2xx responses have schemas and examples
 			if operation.Responses != nil {
-				for statusCode, resp := range operation.Responses {
+				for _, kv := range spec.Sorted(operation.Responses) {
+					statusCode, resp := kv.Key, kv.Value
 					if resp == nil || !strings.HasPrefix(statusCode, "2") {
 						continue
 					}
@@ -110,7 +114,8 @@ func (p *P009TestReadiness) Check(_ context.Context, doc spec.APISpec, _ types.V
 						continue
 					}
 
-					for _, media := range resp.Content {
+					for _, kv := range spec.Sorted(resp.Content) {
+						media := kv.Value
 						if media == nil || media.Schema == nil {
 							issues["2xx responses have schemas defined"] = append(
 								issues["2xx responses have schemas defined"], respKey)
@@ -172,7 +177,8 @@ func (p *P009TestReadiness) schemaHasTypedProperties(schema *spec.Schema) bool {
 	}
 	// For objects, check that properties exist with types
 	if schema.Properties != nil {
-		for _, prop := range schema.Properties {
+		for _, kv := range spec.Sorted(schema.Properties) {
+			prop := kv.Value
 			if prop != nil && prop.Type != "" {
 				return true
 			}

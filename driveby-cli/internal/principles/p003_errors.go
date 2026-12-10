@@ -24,18 +24,21 @@ func (p *P003Errors) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 
 	// In minimal mode, only check documentation for present error codes
 	if mode == types.ValidationModeMinimal {
-		for path, pathItem := range doc.Paths() {
+		for _, kv := range spec.Sorted(doc.Paths()) {
+			path, pathItem := kv.Key, kv.Value
 			if pathItem == nil || pathItem.Operations == nil {
 				continue
 			}
-			for method, operation := range pathItem.Operations {
+			for _, kv := range spec.Sorted(pathItem.Operations) {
+				method, operation := kv.Key, kv.Value
 				if operation == nil {
 					continue
 				}
 				opKey := fmt.Sprintf("%s %s", method, path)
 
 				// Only check documentation for present error responses
-				for code, response := range operation.Responses {
+				for _, kv := range spec.Sorted(operation.Responses) {
+					code, response := kv.Key, kv.Value
 					if code >= "400" && code < "600" && response != nil {
 						if response.Description == "" {
 							result.Passed = false
@@ -79,11 +82,13 @@ func (p *P003Errors) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 	}
 
 	// Check each operation's error responses
-	for path, pathItem := range doc.Paths() {
+	for _, kv := range spec.Sorted(doc.Paths()) {
+		path, pathItem := kv.Key, kv.Value
 		if pathItem == nil || pathItem.Operations == nil {
 			continue
 		}
-		for method, operation := range pathItem.Operations {
+		for _, kv := range spec.Sorted(pathItem.Operations) {
+			method, operation := kv.Key, kv.Value
 			if operation == nil {
 				continue
 			}
@@ -91,14 +96,18 @@ func (p *P003Errors) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 
 			// Check for 4xx errors
 			has4xx := false
-			for code := range operation.Responses {
+			for _, code := range spec.SortedKeys(operation.Responses) {
 				if code >= "400" && code < "500" {
 					has4xx = true
 					break
 				}
 			}
-			checks["All operations document 4xx error responses"] = has4xx
+			// AND over operations: one operation without a 4xx fails the check.
+			if _, seen := checks["All operations document 4xx error responses"]; !seen {
+				checks["All operations document 4xx error responses"] = true
+			}
 			if !has4xx {
+				checks["All operations document 4xx error responses"] = false
 				missingErrors["All operations document 4xx error responses"] = append(
 					missingErrors["All operations document 4xx error responses"], opKey)
 			}
@@ -106,21 +115,25 @@ func (p *P003Errors) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 			// Check for 5xx errors (strict only — functional tests focus on 4xx)
 			if !isTestReady {
 				has5xx := false
-				for code := range operation.Responses {
+				for _, code := range spec.SortedKeys(operation.Responses) {
 					if code >= "500" && code < "600" {
 						has5xx = true
 						break
 					}
 				}
-				checks["All operations document 5xx error responses"] = has5xx
+				if _, seen := checks["All operations document 5xx error responses"]; !seen {
+					checks["All operations document 5xx error responses"] = true
+				}
 				if !has5xx {
+					checks["All operations document 5xx error responses"] = false
 					missingErrors["All operations document 5xx error responses"] = append(
 						missingErrors["All operations document 5xx error responses"], opKey)
 				}
 			}
 
 			// Check error response details
-			for code, response := range operation.Responses {
+			for _, kv := range spec.Sorted(operation.Responses) {
+				code, response := kv.Key, kv.Value
 				if code >= "400" && code < "600" {
 					if response == nil {
 						continue
@@ -137,7 +150,8 @@ func (p *P003Errors) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 					// Check error message schema
 					hasErrorSchema := false
 					if response.Content != nil {
-						for _, content := range response.Content {
+						for _, kv := range spec.Sorted(response.Content) {
+							content := kv.Value
 							if content == nil || content.Schema == nil {
 								continue
 							}
@@ -156,8 +170,11 @@ func (p *P003Errors) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 							}
 						}
 					}
-					checks["Error responses include error details schema"] = hasErrorSchema
+					if _, seen := checks["Error responses include error details schema"]; !seen {
+						checks["Error responses include error details schema"] = true
+					}
 					if !hasErrorSchema {
+						checks["Error responses include error details schema"] = false
 						missingErrors["Error responses include error details schema"] = append(
 							missingErrors["Error responses include error details schema"],
 							fmt.Sprintf("%s: %s response", opKey, code))
@@ -170,18 +187,22 @@ func (p *P003Errors) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 	// Check error response format consistency (strict only)
 	if !isTestReady {
 		errorFormats := make(map[string][]string)
-		for path, pathItem := range doc.Paths() {
+		for _, kv := range spec.Sorted(doc.Paths()) {
+			path, pathItem := kv.Key, kv.Value
 			if pathItem == nil || pathItem.Operations == nil {
 				continue
 			}
-			for method, operation := range pathItem.Operations {
+			for _, kv := range spec.Sorted(pathItem.Operations) {
+				method, operation := kv.Key, kv.Value
 				if operation == nil {
 					continue
 				}
 				opKey := fmt.Sprintf("%s %s", method, path)
-				for code, response := range operation.Responses {
+				for _, kv := range spec.Sorted(operation.Responses) {
+					code, response := kv.Key, kv.Value
 					if code >= "400" && code < "600" && response != nil && response.Content != nil {
-						for contentType, content := range response.Content {
+						for _, kv := range spec.Sorted(response.Content) {
+							contentType, content := kv.Key, kv.Value
 							if content == nil || content.Schema == nil {
 								continue
 							}
@@ -189,7 +210,7 @@ func (p *P003Errors) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 							format := "unknown"
 							if schema.Properties != nil {
 								props := []string{}
-								for prop := range schema.Properties {
+								for _, prop := range spec.SortedKeys(schema.Properties) {
 									props = append(props, prop)
 								}
 								sort.Strings(props)
@@ -205,7 +226,8 @@ func (p *P003Errors) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 		checks["Error responses follow consistent format"] = hasConsistentFormat
 		if !hasConsistentFormat {
 			messages["Error responses follow consistent format"] = "Multiple error response formats found"
-			for format, locations := range errorFormats {
+			for _, kv := range spec.Sorted(errorFormats) {
+				format, locations := kv.Key, kv.Value
 				missingErrors["Error responses follow consistent format"] = append(
 					missingErrors["Error responses follow consistent format"],
 					fmt.Sprintf("Format [%s] used in: %s", format, strings.Join(locations, ", ")))
@@ -230,7 +252,8 @@ func (p *P003Errors) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 
 	if !allPassed {
 		var failedChecks []string
-		for check, items := range missingErrors {
+		for _, kv := range spec.Sorted(missingErrors) {
+			check, items := kv.Key, kv.Value
 			if len(items) > 0 {
 				failedChecks = append(failedChecks, fmt.Sprintf("%s: %s", check, strings.Join(items, ", ")))
 			}

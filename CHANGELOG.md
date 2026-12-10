@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.3.0] - 2026-12-10
+
+Fixes found by the experiments of the first revision of the SDT paper (MDPI *Information*); results in `results/revision-2026-12/`.
+
+### Fixed
+- Determinism: three P003 per-operation checks (4xx, 5xx, error-detail schema) kept the value of whichever operation map iteration visited last; they are now conjunctions over all operations. Every loop that reaches a verdict or a report now iterates in sorted order (new `spec.Sorted`/`spec.SortedKeys`), including report summaries. Static reports are byte-identical across runs apart from the timestamp.
+- P007: the success rate was derived from vegeta's de-duplicated error-message list; a request now counts as successful when it receives a documented status code below 500 (vegeta marks every non-2xx result as an error, so documented 4xx answers were also miscounted).
+- P007: load targets substitute path parameters, build request bodies from the spec, send Accept/Content-Type, skip deprecated operations, and are built in sorted order.
+- P006: the unauthenticated probe now runs even when the authenticated probe already found other problems.
+
+### Changed
+- P006 asserts full contract conformance: documented status code, declared media type (Content-Type), and JSON body validation against the declared schema (types, nullable, required and nested properties, array items, enum, allOf/oneOf/anyOf, length, pattern, numeric bounds, date-time/date/uuid formats).
+- P006 probes every protected operation once without credentials when credentials are configured; a 2xx or 5xx answer fails the operation.
+- P006 reports operations that could be exercised only on a documented error path, and runs safe methods before destructive ones (DELETE last) on each path.
+
+### Added
+- Regression tests: static-principle repeatability (30 runs), P003 conjunction, response conformance, P007 success counting, P006 auth probe and method order.
+
 ## [0.8.0] - 2026-03-20
 
 ### Added
