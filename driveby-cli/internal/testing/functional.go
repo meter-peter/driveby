@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 
@@ -464,8 +465,8 @@ func (t *FunctionalTester) validateEndpoints(ctx context.Context, doc spec.APISp
 		if pathItem == nil || pathItem.Operations == nil {
 			continue
 		}
-		for _, kv := range spec.Sorted(pathItem.Operations) {
-			method, operation := kv.Key, kv.Value
+		for _, method := range methodOrder(pathItem.Operations) {
+			operation := pathItem.Operations[method]
 			if operation == nil || operation.Deprecated {
 				continue
 			}
@@ -493,6 +494,27 @@ func (t *FunctionalTester) validateEndpoints(ctx context.Context, doc spec.APISp
 	}
 
 	return result, nil
+}
+
+// methodOrder returns the methods of a path in a fixed order that runs safe
+// methods first and destructive ones last (GET, HEAD, OPTIONS, POST, PUT,
+// PATCH, DELETE, then any other method alphabetically), so that a DELETE does
+// not remove a resource before the other operations on the same path use it.
+func methodOrder(ops map[string]*spec.Operation) []string {
+	rank := map[string]int{"GET": 0, "HEAD": 1, "OPTIONS": 2, "POST": 3, "PUT": 4, "PATCH": 5, "DELETE": 6}
+	keys := spec.SortedKeys(ops)
+	sort.SliceStable(keys, func(i, j int) bool {
+		ri, ok := rank[strings.ToUpper(keys[i])]
+		if !ok {
+			ri = 7
+		}
+		rj, ok := rank[strings.ToUpper(keys[j])]
+		if !ok {
+			rj = 7
+		}
+		return ri < rj
+	})
+	return keys
 }
 
 // probe sends one specification-derived request and classifies the response.

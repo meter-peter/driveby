@@ -79,3 +79,31 @@ func TestP006ReportsAuthBypassAlongsideOtherFindings(t *testing.T) {
 		t.Fatalf("expected both the date-time and the auth-bypass finding: %s", b)
 	}
 }
+
+// DELETE must run after the other operations on the same path, so that a
+// seeded resource is still present when GET exercises its success path.
+func TestP006RunsDeleteLast(t *testing.T) {
+	spec := strings.Replace(regressionSpec, `"get":{"operationId":"getItem"`, `"delete":{"operationId":"delItem","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}],"responses":{"204":{"description":"gone"},"401":{"description":"unauth"},"404":{"description":"missing"}}},"get":{"operationId":"getItem"`, 1)
+	p := filepath.Join(t.TempDir(), "openapi.json")
+	os.WriteFile(p, []byte(spec), 0o644)
+	var order []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("X-API-Key") != "" {
+			order = append(order, r.Method)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		if r.Method == "DELETE" {
+			w.WriteHeader(204)
+			return
+		}
+		w.Write([]byte(`{"t":"2026-01-01T10:00:00Z"}`))
+	}))
+	defer srv.Close()
+	ft := dbtesting.NewFunctionalTester(types.ValidatorConfig{BaseURL: srv.URL, SpecPath: p, Auth: &types.AuthConfig{APIKey: "k"}})
+	if _, err := ft.TestEndpoints(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if len(order) < 2 || order[0] != "GET" || order[len(order)-1] != "DELETE" {
+		t.Fatalf("authenticated request order %v, want GET before DELETE", order)
+	}
+}
