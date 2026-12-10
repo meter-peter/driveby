@@ -67,11 +67,13 @@ func (p *P002Documentation) Check(_ context.Context, doc spec.APISpec, mode type
 	}
 
 	// Check operation documentation
-	for path, pathItem := range doc.Paths() {
+	for _, kv := range spec.Sorted(doc.Paths()) {
+		path, pathItem := kv.Key, kv.Value
 		if pathItem == nil || pathItem.Operations == nil {
 			continue
 		}
-		for method, operation := range pathItem.Operations {
+		for _, kv := range spec.Sorted(pathItem.Operations) {
+			method, operation := kv.Key, kv.Value
 			if operation == nil {
 				continue
 			}
@@ -115,7 +117,8 @@ func (p *P002Documentation) Check(_ context.Context, doc spec.APISpec, mode type
 					checks["All request/response bodies have examples"] = false
 				}
 				// Check for examples in content
-				for contentType, content := range operation.RequestBody.Content {
+				for _, kv := range spec.Sorted(operation.RequestBody.Content) {
+					contentType, content := kv.Key, kv.Value
 					if content == nil || (content.Example == nil && len(content.Examples) == 0) {
 						missingDocs["All request/response bodies have examples"] = append(missingDocs["All request/response bodies have examples"],
 							fmt.Sprintf("%s: %s request body", opKey, contentType))
@@ -125,7 +128,8 @@ func (p *P002Documentation) Check(_ context.Context, doc spec.APISpec, mode type
 			}
 
 			// Check response documentation
-			for status, response := range operation.Responses {
+			for _, kv := range spec.Sorted(operation.Responses) {
+				status, response := kv.Key, kv.Value
 				if response == nil {
 					continue
 				}
@@ -135,7 +139,8 @@ func (p *P002Documentation) Check(_ context.Context, doc spec.APISpec, mode type
 					checks["All request/response bodies have examples"] = false
 				}
 				// Check for examples in content
-				for contentType, content := range response.Content {
+				for _, kv := range spec.Sorted(response.Content) {
+					contentType, content := kv.Key, kv.Value
 					if content == nil || (content.Example == nil && len(content.Examples) == 0) {
 						missingDocs["All request/response bodies have examples"] = append(missingDocs["All request/response bodies have examples"],
 							fmt.Sprintf("%s: %s %s response", opKey, status, contentType))
@@ -148,7 +153,8 @@ func (p *P002Documentation) Check(_ context.Context, doc spec.APISpec, mode type
 
 	// Check schema documentation
 	if comps := doc.Components(); comps != nil && comps.Schemas != nil {
-		for name, schema := range comps.Schemas {
+		for _, kv := range spec.Sorted(comps.Schemas) {
+			name, schema := kv.Key, kv.Value
 			if schema == nil {
 				continue
 			}
@@ -188,7 +194,8 @@ func (p *P002Documentation) Check(_ context.Context, doc spec.APISpec, mode type
 
 	if !allPassed {
 		var failedChecks []string
-		for check, items := range missingDocs {
+		for _, kv := range spec.Sorted(missingDocs) {
+			check, items := kv.Key, kv.Value
 			if len(items) > 0 {
 				failedChecks = append(failedChecks, fmt.Sprintf("%s: %s", check, strings.Join(items, ", ")))
 			}

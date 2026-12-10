@@ -52,11 +52,13 @@ func (p *P005Security) Check(_ context.Context, doc spec.APISpec, mode types.Val
 	if mode != types.ValidationModeMinimal {
 		// Check 3: Operation-level security is defined
 		var missingAuth []string
-		for path, pathItem := range doc.Paths() {
+		for _, kv := range spec.Sorted(doc.Paths()) {
+			path, pathItem := kv.Key, kv.Value
 			if pathItem == nil || pathItem.Operations == nil {
 				continue
 			}
-			for method, op := range pathItem.Operations {
+			for _, kv := range spec.Sorted(pathItem.Operations) {
+				method, op := kv.Key, kv.Value
 				if op == nil {
 					continue
 				}
@@ -148,7 +150,8 @@ func (p *P005Security) Check(_ context.Context, doc spec.APISpec, mode types.Val
 
 	if !allPassed {
 		var failed []string
-		for check, passed := range checks {
+		for _, kv := range spec.Sorted(checks) {
+			check, passed := kv.Key, kv.Value
 			if !passed {
 				failed = append(failed, fmt.Sprintf("%s: %s", check, messages[check]))
 			}
@@ -170,11 +173,13 @@ func schemeReferencedWithScopes(name string, globalSec []spec.SecurityRequiremen
 			return true
 		}
 	}
-	for _, pi := range doc.Paths() {
+	for _, kv := range spec.Sorted(doc.Paths()) {
+		pi := kv.Value
 		if pi == nil || pi.Operations == nil {
 			continue
 		}
-		for _, op := range pi.Operations {
+		for _, kv := range spec.Sorted(pi.Operations) {
+			op := kv.Value
 			if op == nil {
 				continue
 			}
@@ -202,11 +207,13 @@ func collectInconsistentRefs(schemes map[string]*spec.SecurityScheme, globalSec 
 		}
 	}
 	check(globalSec)
-	for _, pi := range doc.Paths() {
+	for _, kv := range spec.Sorted(doc.Paths()) {
+		pi := kv.Value
 		if pi == nil || pi.Operations == nil {
 			continue
 		}
-		for _, op := range pi.Operations {
+		for _, kv := range spec.Sorted(pi.Operations) {
+			op := kv.Value
 			if op == nil {
 				continue
 			}

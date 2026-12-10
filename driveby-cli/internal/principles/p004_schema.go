@@ -23,11 +23,13 @@ func (p *P004Schema) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 
 	// In minimal mode, only check for basic schema existence
 	if mode == types.ValidationModeMinimal {
-		for path, pathItem := range doc.Paths() {
+		for _, kv := range spec.Sorted(doc.Paths()) {
+			path, pathItem := kv.Key, kv.Value
 			if pathItem == nil || pathItem.Operations == nil {
 				continue
 			}
-			for method, operation := range pathItem.Operations {
+			for _, kv := range spec.Sorted(pathItem.Operations) {
+				method, operation := kv.Key, kv.Value
 				if operation == nil {
 					continue
 				}
@@ -40,7 +42,8 @@ func (p *P004Schema) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 						result.Message = fmt.Sprintf("Request body missing content schema: %s", opKey)
 						return result
 					}
-					for contentType, content := range operation.RequestBody.Content {
+					for _, kv := range spec.Sorted(operation.RequestBody.Content) {
+						contentType, content := kv.Key, kv.Value
 						if content == nil || content.Schema == nil {
 							result.Passed = false
 							result.Message = fmt.Sprintf("Request body missing schema for %s: %s", contentType, opKey)
@@ -66,11 +69,13 @@ func (p *P004Schema) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 	// In test-ready mode, check schema existence + types (no constraints)
 	if mode == types.ValidationModeTestReady {
 		var typeIssues []string
-		for path, pathItem := range doc.Paths() {
+		for _, kv := range spec.Sorted(doc.Paths()) {
+			path, pathItem := kv.Key, kv.Value
 			if pathItem == nil || pathItem.Operations == nil {
 				continue
 			}
-			for method, operation := range pathItem.Operations {
+			for _, kv := range spec.Sorted(pathItem.Operations) {
+				method, operation := kv.Key, kv.Value
 				if operation == nil {
 					continue
 				}
@@ -83,7 +88,8 @@ func (p *P004Schema) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 						result.Message = fmt.Sprintf("Request body missing content schema: %s", opKey)
 						return result
 					}
-					for contentType, content := range operation.RequestBody.Content {
+					for _, kv := range spec.Sorted(operation.RequestBody.Content) {
+						contentType, content := kv.Key, kv.Value
 						if content == nil || content.Schema == nil {
 							result.Passed = false
 							result.Message = fmt.Sprintf("Request body missing schema for %s: %s", contentType, opKey)
@@ -130,7 +136,8 @@ func (p *P004Schema) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 		checks[check] = true
 	}
 
-	for path, pathItem := range doc.Paths() {
+	for _, kv := range spec.Sorted(doc.Paths()) {
+		path, pathItem := kv.Key, kv.Value
 		if pathItem == nil {
 			continue
 		}
@@ -196,7 +203,8 @@ func (p *P004Schema) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 		}
 
 		// Check operation-level parameters and bodies
-		for method, operation := range pathItem.Operations {
+		for _, kv := range spec.Sorted(pathItem.Operations) {
+			method, operation := kv.Key, kv.Value
 			if operation == nil {
 				continue
 			}
@@ -279,7 +287,8 @@ func (p *P004Schema) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 						fmt.Sprintf("%s: request body", opKey))
 					checks["All request bodies have content schemas"] = false
 				} else {
-					for contentType, content := range operation.RequestBody.Content {
+					for _, kv := range spec.Sorted(operation.RequestBody.Content) {
+						contentType, content := kv.Key, kv.Value
 						if content == nil || content.Schema == nil {
 							missingValidation["All request bodies have content schemas"] = append(
 								missingValidation["All request bodies have content schemas"],
@@ -313,7 +322,8 @@ func (p *P004Schema) Check(_ context.Context, doc spec.APISpec, mode types.Valid
 
 	if !allPassed {
 		var failedChecks []string
-		for check, items := range missingValidation {
+		for _, kv := range spec.Sorted(missingValidation) {
+			check, items := kv.Key, kv.Value
 			if len(items) > 0 {
 				failedChecks = append(failedChecks, fmt.Sprintf("%s: %s", check, strings.Join(items, ", ")))
 			}
@@ -396,7 +406,8 @@ func (p *P004Schema) validateSchemaConstraints(schema *spec.Schema, ctx, content
 
 	// Recursively check properties
 	if schema.Properties != nil {
-		for name, prop := range schema.Properties {
+		for _, kv := range spec.Sorted(schema.Properties) {
+			name, prop := kv.Key, kv.Value
 			if prop != nil {
 				p.validateSchemaConstraints(prop, fmt.Sprintf("%s.%s", ctx, name), contentType, checks, missingValidation)
 			}
@@ -420,7 +431,8 @@ func (p *P004Schema) checkSchemaTypes(schema *spec.Schema, ctx string, issues *[
 		return
 	}
 	if schema.Properties != nil {
-		for name, prop := range schema.Properties {
+		for _, kv := range spec.Sorted(schema.Properties) {
+			name, prop := kv.Key, kv.Value
 			if prop != nil && prop.Type == "" && len(prop.AllOf) == 0 && len(prop.OneOf) == 0 && len(prop.AnyOf) == 0 {
 				*issues = append(*issues, fmt.Sprintf("%s: property %s missing type", ctx, name))
 			}

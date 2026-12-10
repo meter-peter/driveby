@@ -4,12 +4,14 @@ import (
 	"context"
 	"encoding/base64"
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/meter-peter/driveby/driveby-cli/internal/loader"
+	"github.com/meter-peter/driveby/driveby-cli/internal/spec"
 	"github.com/meter-peter/driveby/driveby-cli/internal/types"
 	"github.com/sirupsen/logrus"
 	vegeta "github.com/tsenart/vegeta/v12/lib"
@@ -93,23 +95,38 @@ func (t *PerformanceTester) TestPerformance(ctx context.Context) (*types.Validat
 
 	// Create targets for all endpoints
 	var targets []vegeta.Target
-	for path, pathItem := range doc.Paths() {
+	targetOps := map[string]*spec.Operation{}
+	for _, kv := range spec.Sorted(doc.Paths()) {
+		path, pathItem := kv.Key, kv.Value
 		if pathItem == nil || pathItem.Operations == nil {
 			continue
 		}
-		for method := range pathItem.Operations {
+		for _, method := range spec.SortedKeys(pathItem.Operations) {
 			// Skip endpoints that are not suitable for load testing
 			if method == "DELETE" || method == "PATCH" {
 				continue
 			}
-			target := vegeta.Target{
-				Method: method,
-				URL:    fmt.Sprintf("%s%s", t.config.BaseURL, path),
+			op := pathItem.Operations[method]
+			if op == nil || op.Deprecated {
+				continue
 			}
-			if authHeader != nil {
-				target.Header = authHeader
+			// Same request derivation as P006: path parameters and bodies
+			// come from declared examples or fixed per-type values.
+			url := fmt.Sprintf("%s%s", t.config.BaseURL, SubstitutePathParams(path, op))
+			header := http.Header{}
+			for k, v := range authHeader {
+				header[k] = v
+			}
+			header.Set("Accept", "application/json")
+			target := vegeta.Target{Method: method, URL: url, Header: header}
+			if rb, err := BuildRequestBody(op); err == nil && rb != nil {
+				if b, err := io.ReadAll(rb); err == nil {
+					target.Body = b
+					header.Set("Content-Type", "application/json")
+				}
 			}
 			targets = append(targets, target)
+			targetOps[method+" "+url] = op
 		}
 	}
 
@@ -141,12 +158,24 @@ func (t *PerformanceTester) TestPerformance(ctx context.Context) (*types.Validat
 	logrus.Infof("[loadtest] Starting: %d req/s for %s against %d targets", rate.Freq, duration, len(targets))
 
 	// Run the attack with context-based cancellation
+	var okCount uint64
 	done := make(chan struct{})
 	go func() {
 		defer close(done)
 		for res := range attacker.Attack(targeter, rate, duration, "DriveBy Load Test") {
 			t.mu.Lock()
 			t.metrics.Add(res)
+			// A request succeeds if it completed without a transport error and
+			// returned a status code documented for its operation, other than 5xx.
+			// (vegeta's Metrics.Errors is a de-duplicated list of messages and
+			// must not be used as a count.)
+			if res.Error == "" && res.Code > 0 && res.Code < 500 {
+				if op, ok := targetOps[res.Method+" "+res.URL]; ok {
+					if _, documented := lookupResponse(op, int(res.Code)); documented {
+						okCount++
+					}
+				}
+			}
 			t.mu.Unlock()
 		}
 	}()
@@ -170,6 +199,12 @@ func (t *PerformanceTester) TestPerformance(ctx context.Context) (*types.Validat
 	t.metrics = nil // Prevent double close
 	t.mu.Unlock()
 
+	successRate := 0.0
+	if metrics.Requests > 0 {
+		successRate = float64(okCount) / float64(metrics.Requests)
+	}
+	errorRate := 1 - successRate
+
 	// Create performance report
 	report := &types.ValidationReport{
 		Version:     t.config.Version,
@@ -183,9 +218,9 @@ func (t *PerformanceTester) TestPerformance(ctx context.Context) (*types.Validat
 					StartTime:      time.Now().Add(-duration),
 					EndTime:        time.Now(),
 					TotalRequests:  metrics.Requests,
-					SuccessCount:   metrics.Requests - uint64(len(metrics.Errors)),
-					ErrorCount:     uint64(len(metrics.Errors)),
-					ErrorRate:      float64(len(metrics.Errors)) / float64(metrics.Requests),
+					SuccessCount:   okCount,
+					ErrorCount:     metrics.Requests - okCount,
+					ErrorRate:      errorRate,
 					LatencyP50:     metrics.Latencies.P50,
 					LatencyP95:     metrics.Latencies.P95,
 					LatencyP99:     metrics.Latencies.P99,
@@ -202,7 +237,6 @@ func (t *PerformanceTester) TestPerformance(ctx context.Context) (*types.Validat
 			metrics.Latencies.P95, t.config.PerformanceTarget.MaxLatencyP95))
 	}
 
-	successRate := 1.0 - (float64(len(metrics.Errors)) / float64(metrics.Requests))
 	if t.config.PerformanceTarget.MinSuccessRate > 0 && successRate < t.config.PerformanceTarget.MinSuccessRate {
 		failedChecks = append(failedChecks, fmt.Sprintf("Success rate (%.2f%%) below target (%.2f%%)",
 			successRate*100, t.config.PerformanceTarget.MinSuccessRate*100))
