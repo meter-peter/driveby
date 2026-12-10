@@ -470,7 +470,10 @@ func (t *FunctionalTester) validateEndpoints(ctx context.Context, doc spec.APISp
 				continue
 			}
 			validation := t.probe(ctx, path, method, operation, true)
-			if validation.Status == "success" && t.config.Auth != nil && requiresAuth(operation, globalSec) {
+			// The unauthenticated probe runs whatever the outcome of the
+			// authenticated one (except when that was skipped or errored), so
+			// an auth bypass is reported even if other findings exist.
+			if validation.Status != "skipped" && validation.Status != "error" && t.config.Auth != nil && requiresAuth(operation, globalSec) {
 				neg := t.probe(ctx, path, method, operation, false)
 				switch {
 				case neg.Status == "error":

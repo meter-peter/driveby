@@ -165,11 +165,13 @@ func (t *PerformanceTester) TestPerformance(ctx context.Context) (*types.Validat
 		for res := range attacker.Attack(targeter, rate, duration, "DriveBy Load Test") {
 			t.mu.Lock()
 			t.metrics.Add(res)
-			// A request succeeds if it completed without a transport error and
-			// returned a status code documented for its operation, other than 5xx.
+			// A request succeeds if it received a response (Code > 0; transport
+			// errors have Code 0) with a status code documented for its
+			// operation, other than 5xx. res.Error is not used: vegeta also sets
+			// it for every non-2xx status, including documented 4xx answers.
 			// (vegeta's Metrics.Errors is a de-duplicated list of messages and
-			// must not be used as a count.)
-			if res.Error == "" && res.Code > 0 && res.Code < 500 {
+			// must not be used as a count either.)
+			if res.Code > 0 && res.Code < 500 {
 				if op, ok := targetOps[res.Method+" "+res.URL]; ok {
 					if _, documented := lookupResponse(op, int(res.Code)); documented {
 						okCount++
