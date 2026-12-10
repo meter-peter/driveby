@@ -7,6 +7,7 @@ import (
 
 	"github.com/meter-peter/driveby/driveby-cli/internal/loader"
 	"github.com/meter-peter/driveby/driveby-cli/internal/principles"
+	"github.com/meter-peter/driveby/driveby-cli/internal/spec"
 	"github.com/meter-peter/driveby/driveby-cli/internal/types"
 	"github.com/sirupsen/logrus"
 )
@@ -107,11 +108,7 @@ func updateSummary(report *types.ValidationReport) {
 		}
 	}
 
-	for category := range categories {
-		summary.Categories = append(summary.Categories, category)
-	}
-	for tag := range failedTags {
-		summary.FailedTags = append(summary.FailedTags, tag)
-	}
+	summary.Categories = spec.SortedKeys(categories)
+	summary.FailedTags = spec.SortedKeys(failedTags)
 	report.Summary = summary
 }

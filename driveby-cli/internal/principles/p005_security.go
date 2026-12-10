@@ -77,7 +77,8 @@ func (p *P005Security) Check(_ context.Context, doc spec.APISpec, mode types.Val
 		// Check 4: OAuth2 scopes are documented
 		hasOAuth := false
 		oauthScopesOK := true
-		for name, sc := range schemes {
+		for _, kv := range spec.Sorted(schemes) {
+			name, sc := kv.Key, kv.Value
 			if sc.Type == "oauth2" || sc.Type == "openIdConnect" {
 				hasOAuth = true
 				// For OAuth2/OIDC schemes, scopes should appear in at least one security requirement.
@@ -96,7 +97,8 @@ func (p *P005Security) Check(_ context.Context, doc spec.APISpec, mode types.Val
 
 		// Check 5: API keys are properly described
 		apiKeyIssues := []string{}
-		for name, sc := range schemes {
+		for _, kv := range spec.Sorted(schemes) {
+			name, sc := kv.Key, kv.Value
 			if sc.Type == "apiKey" && strings.TrimSpace(sc.Description) == "" {
 				apiKeyIssues = append(apiKeyIssues, name)
 			}
@@ -110,7 +112,8 @@ func (p *P005Security) Check(_ context.Context, doc spec.APISpec, mode types.Val
 
 		// Check 6: Authentication headers are specified
 		headerIssues := []string{}
-		for name, sc := range schemes {
+		for _, kv := range spec.Sorted(schemes) {
+			name, sc := kv.Key, kv.Value
 			if sc.Type == "apiKey" {
 				if strings.TrimSpace(sc.Name) == "" || strings.TrimSpace(sc.In) == "" {
 					headerIssues = append(headerIssues, name)
@@ -220,9 +223,5 @@ func collectInconsistentRefs(schemes map[string]*spec.SecurityScheme, globalSec 
 			check(op.Security)
 		}
 	}
-	var out []string
-	for name := range seen {
-		out = append(out, name)
-	}
-	return out
+	return spec.SortedKeys(seen)
 }

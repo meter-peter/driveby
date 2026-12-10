@@ -91,7 +91,8 @@ func (p *P001Compliance) Check(ctx context.Context, doc spec.APISpec, mode types
 		}
 	}
 	duplicates := []string{}
-	for opID, locations := range operationIDs {
+	for _, kv := range spec.Sorted(operationIDs) {
+		opID, locations := kv.Key, kv.Value
 		if len(locations) > 1 {
 			duplicates = append(duplicates, fmt.Sprintf("%s used in: %s", opID, strings.Join(locations, ", ")))
 		}
