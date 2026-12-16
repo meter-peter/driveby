@@ -1,13 +1,13 @@
 pair_id,item,tool,finding,proposed_label_PROVISIONAL,author_label,author_note
-pair01,1a,DriveBy,P002 API has no general description,real,,
-pair01,1b,DriveBy,P008 versioning strategy not documented,ambiguous,,
-pair01,1c,Vacuum,info-description,real,,
-pair15,15a,DriveBy,P002 7 new bodies without examples,warning,,
-pair15,15b,DriveBy,P004 2 numeric fields without bounds,warning,,
-pair15,15c,DriveBy,P004 3 request bodies without schema,real,,
-pair15,15d,Spectral,nullable without type (3),real,,
-pair18,18a,DriveBy,P002 enum values without descriptions,warning,,
-pair24,24a,DriveBy,P003 inconsistent error formats,real,,
-pair24,24b,DriveBy,P003 32 error responses without codes,warning,,
-pair24,24c,DriveBy,P004 17 schemas without type,real,,
-pair24,24d,Spectral,example missing required property,real,,
+pair01,1a,DriveBy,P002 API has no general description,real,real,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair01,1b,DriveBy,P008 versioning strategy not documented,ambiguous,ambiguous,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair01,1c,Vacuum,info-description,real,real,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair15,15a,DriveBy,P002 7 new bodies without examples,warning,warning,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair15,15b,DriveBy,P004 2 numeric fields without bounds,warning,warning,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair15,15c,DriveBy,P004 3 request bodies without schema,real,real,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair15,15d,Spectral,nullable without type (3),real,real,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair18,18a,DriveBy,P002 enum values without descriptions,warning,warning,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair24,24a,DriveBy,P003 inconsistent error formats,real,real,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair24,24b,DriveBy,P003 32 error responses without codes,warning,warning,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair24,24c,DriveBy,P004 17 schemas without type,real,real,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
+pair24,24d,Spectral,example missing required property,real,real,confirmed by P.E. Triantafyllis 2026-12-16 (accepted all proposed labels)
