@@ -1,0 +1,6 @@
+--- old.yaml
++++ new.yaml
+@@ -11,3 +11,2 @@
+ info:
+-  description: VersionEye is a cross-platform search engine for free/libre/open source software libraries.
+   title: API V1

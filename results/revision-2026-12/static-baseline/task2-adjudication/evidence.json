@@ -1,0 +1,1057 @@
+{
+ "pair01": {
+  "meta": {
+   "id": "pair01",
+   "provider": "versioneye.com",
+   "path": "APIs/versioneye.com/v1/openapi.yaml",
+   "old_commit": "ee909af1090977b3d30c3eb5ab8622577709e97f",
+   "old_date": "2023-03-09",
+   "new_commit": "dec74da7a6785d5d5b83bc6a4cebc07336d67ec9",
+   "new_date": "2023-04-23",
+   "old_bytes": 6752,
+   "new_bytes": 6645,
+   "n_commits_for_path": 2
+  },
+  "n_changed_paths": 1,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [
+    {
+     "check": "P002: API has a general description",
+     "messages_new": [
+      "API has a general description",
+      "Contact information is provided",
+      "License information is provided"
+     ]
+    },
+    {
+     "check": "P008: Versioning strategy is documented",
+     "messages_new": [
+      "Breaking changes are documented",
+      "Migration guides are referenced",
+      "Version compatibility is specified",
+      "Version follows semantic versioning",
+      "Versioning strategy is documented"
+     ]
+    }
+   ],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [
+   {
+    "rule": "info-description",
+    "path": "info",
+    "message": "`info` section must have a `description`"
+   }
+  ],
+  "vacuum_score": [
+   52,
+   37
+  ],
+  "flagged_by": [
+   "DriveBy v3.3.0",
+   "Vacuum"
+  ],
+  "diff_stats": {
+   "added": 0,
+   "removed": 1
+  },
+  "changed_paths_sample": [
+   "info/description"
+  ]
+ },
+ "pair02": {
+  "meta": {
+   "id": "pair02",
+   "provider": "circuitsandbox.net",
+   "path": "APIs/circuitsandbox.net/2.9.230/openapi.yaml",
+   "old_commit": "11a0abb9402cca6f9bcf994b3285bd163c3387fc",
+   "old_date": "2021-03-31",
+   "new_commit": "8af5478deebb70c01dc8155825528c18353d9deb",
+   "new_date": "2021-04-07",
+   "old_bytes": 254837,
+   "new_bytes": 259812,
+   "n_commits_for_path": 2
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": false
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair03": {
+  "meta": {
+   "id": "pair03",
+   "provider": "wikipathways.org",
+   "path": "APIs/wikipathways.org/1.0/openapi.yaml",
+   "old_commit": "8af5478deebb70c01dc8155825528c18353d9deb",
+   "old_date": "2021-04-07",
+   "new_commit": "4d66b23dc5948016b50e79b944a0b084c7000da7",
+   "new_date": "2021-07-12",
+   "old_bytes": 25701,
+   "new_bytes": 25561,
+   "n_commits_for_path": 9
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair04": {
+  "meta": {
+   "id": "pair04",
+   "provider": "shotstack.io",
+   "path": "APIs/shotstack.io/v1/openapi.yaml",
+   "old_commit": "8af5478deebb70c01dc8155825528c18353d9deb",
+   "old_date": "2021-04-07",
+   "new_commit": "8fdc34733021312aff91f1508d94489cfd6bbd42",
+   "new_date": "2021-06-01",
+   "old_bytes": 43920,
+   "new_bytes": 42524,
+   "n_commits_for_path": 8
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 0,
+   "passed_new": 0,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair05": {
+  "meta": {
+   "id": "pair05",
+   "provider": "storecove.com",
+   "path": "APIs/storecove.com/2.0.1/openapi.yaml",
+   "old_commit": "7a242d63776534bc398ba8cae4d279ad2389753a",
+   "old_date": "2021-05-04",
+   "new_commit": "8fdc34733021312aff91f1508d94489cfd6bbd42",
+   "new_date": "2021-06-01",
+   "old_bytes": 148512,
+   "new_bytes": 149377,
+   "n_commits_for_path": 8
+  },
+  "n_changed_paths": 6,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   35,
+   33
+  ],
+  "flagged_by": []
+ },
+ "pair06": {
+  "meta": {
+   "id": "pair06",
+   "provider": "iptwist.com",
+   "path": "APIs/iptwist.com/1.0.0/openapi.yaml",
+   "old_commit": "3d58aa35a1089dc467880404e9884be6ee7eb3eb",
+   "old_date": "2021-01-18",
+   "new_commit": "b4cac8041347a2687c851f72d3b44429a8bfaab0",
+   "new_date": "2021-02-01",
+   "old_bytes": 1968,
+   "new_bytes": 1948,
+   "n_commits_for_path": 7
+  },
+  "n_changed_paths": 1,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   81,
+   81
+  ],
+  "flagged_by": []
+ },
+ "pair07": {
+  "meta": {
+   "id": "pair07",
+   "provider": "noosh.com",
+   "path": "APIs/noosh.com/1.0/openapi.yaml",
+   "old_commit": "43a91d7c4ce4930de872dfc8b2fd7c6aa3ac9594",
+   "old_date": "2021-06-14",
+   "new_commit": "4d66b23dc5948016b50e79b944a0b084c7000da7",
+   "new_date": "2021-07-12",
+   "old_bytes": 537309,
+   "new_bytes": 537209,
+   "n_commits_for_path": 6
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": -9,
+   "new_exit": -9,
+   "ok": false
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair08": {
+  "meta": {
+   "id": "pair08",
+   "provider": "restful4up.local",
+   "path": "APIs/restful4up.local/1.0.0/openapi.yaml",
+   "old_commit": "8af5478deebb70c01dc8155825528c18353d9deb",
+   "old_date": "2021-04-07",
+   "new_commit": "8fdc34733021312aff91f1508d94489cfd6bbd42",
+   "new_date": "2021-06-01",
+   "old_bytes": 7840,
+   "new_bytes": 7832,
+   "n_commits_for_path": 6
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   84,
+   84
+  ],
+  "flagged_by": []
+ },
+ "pair09": {
+  "meta": {
+   "id": "pair09",
+   "provider": "elmah.io",
+   "path": "APIs/elmah.io/v3/openapi.yaml",
+   "old_commit": "64a86fd490b7dbb5ac129eef323824c47ac24968",
+   "old_date": "2021-06-30",
+   "new_commit": "4d66b23dc5948016b50e79b944a0b084c7000da7",
+   "new_date": "2021-07-12",
+   "old_bytes": 54330,
+   "new_bytes": 51954,
+   "n_commits_for_path": 18
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 2,
+   "passed_new": 2,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   53,
+   53
+  ],
+  "flagged_by": []
+ },
+ "pair10": {
+  "meta": {
+   "id": "pair10",
+   "provider": "jellyfin.local",
+   "path": "APIs/jellyfin.local/v1/openapi.yaml",
+   "old_commit": "43a91d7c4ce4930de872dfc8b2fd7c6aa3ac9594",
+   "old_date": "2021-06-14",
+   "new_commit": "4d66b23dc5948016b50e79b944a0b084c7000da7",
+   "new_date": "2021-07-12",
+   "old_bytes": 1311541,
+   "new_bytes": 1288659,
+   "n_commits_for_path": 7
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": -9,
+   "new_exit": -9,
+   "ok": false
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair11": {
+  "meta": {
+   "id": "pair11",
+   "provider": "readme.io",
+   "path": "APIs/readme.io/2.0.0/openapi.yaml",
+   "old_commit": "e6976107c8f76e6f5a593882f16348fccc9dd72b",
+   "old_date": "2020-07-22",
+   "new_commit": "02ccb7954ee97f9d15883226683ecb3207ef1a1c",
+   "new_date": "2020-11-09",
+   "old_bytes": 25220,
+   "new_bytes": 25240,
+   "n_commits_for_path": 8
+  },
+  "n_changed_paths": 1,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   76,
+   76
+  ],
+  "flagged_by": []
+ },
+ "pair12": {
+  "meta": {
+   "id": "pair12",
+   "provider": "tisane.ai",
+   "path": "APIs/tisane.ai/1.0/openapi.yaml",
+   "old_commit": "3d58aa35a1089dc467880404e9884be6ee7eb3eb",
+   "old_date": "2021-01-18",
+   "new_commit": "b4cac8041347a2687c851f72d3b44429a8bfaab0",
+   "new_date": "2021-02-01",
+   "old_bytes": 45916,
+   "new_bytes": 45896,
+   "n_commits_for_path": 17
+  },
+  "n_changed_paths": 1,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   95,
+   95
+  ],
+  "flagged_by": []
+ },
+ "pair13": {
+  "meta": {
+   "id": "pair13",
+   "provider": "wheretocredit.com",
+   "path": "APIs/wheretocredit.com/1.0/openapi.yaml",
+   "old_commit": "e0a138a83bf3ad2e1741048c4622ce8e879a6b07",
+   "old_date": "2020-11-16",
+   "new_commit": "94191c87fafe9772b0118ea9e79c2bb5d19cd823",
+   "new_date": "2020-11-16",
+   "old_bytes": 8314,
+   "new_bytes": 8314,
+   "n_commits_for_path": 9
+  },
+  "n_changed_paths": 1,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 2,
+   "passed_new": 2,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   64,
+   64
+  ],
+  "flagged_by": []
+ },
+ "pair14": {
+  "meta": {
+   "id": "pair14",
+   "provider": "openstates.org",
+   "path": "APIs/openstates.org/2021.04.19/openapi.yaml",
+   "old_commit": "43a91d7c4ce4930de872dfc8b2fd7c6aa3ac9594",
+   "old_date": "2021-06-14",
+   "new_commit": "4d66b23dc5948016b50e79b944a0b084c7000da7",
+   "new_date": "2021-07-12",
+   "old_bytes": 39215,
+   "new_bytes": 39162,
+   "n_commits_for_path": 2
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 0,
+   "passed_new": 0,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   56,
+   56
+  ],
+  "flagged_by": []
+ },
+ "pair15": {
+  "meta": {
+   "id": "pair15",
+   "provider": "nowpayments.io",
+   "path": "APIs/nowpayments.io/1.0.0/openapi.yaml",
+   "old_commit": "0c14faf8e7734f840d95ce0e6355f329939b2d65",
+   "old_date": "2021-08-09",
+   "new_commit": "bdea260b91b4c49605ff3aa287e916031b80ca29",
+   "new_date": "2023-03-06",
+   "old_bytes": 32188,
+   "new_bytes": 86746,
+   "n_commits_for_path": 3
+  },
+  "n_changed_paths": 43,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 0,
+   "passed_new": 0,
+   "new_failed_checks": [
+    {
+     "check": "P002: All request/response bodies have examples",
+     "messages_new": [
+      "Contact information is provided",
+      "License information is provided"
+     ]
+    },
+    {
+     "check": "P004: All numeric fields have min/max values",
+     "messages_new": []
+    },
+    {
+     "check": "P004: All request bodies have content schemas",
+     "messages_new": []
+    }
+   ],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [
+   {
+    "rule": "oas3-valid-media-example",
+    "path": "paths//v1/subscriptions/plans/get/responses/200/content/application/json/examples/200/value",
+    "message": "\"nullable\" cannot be used without \"type\""
+   },
+   {
+    "rule": "oas3-valid-media-example",
+    "path": "paths//v1/subscriptions/plans/{plan-id}/get/responses/200/content/application/json/examples/200/value",
+    "message": "\"nullable\" cannot be used without \"type\""
+   },
+   {
+    "rule": "oas3-valid-schema-example",
+    "path": "paths//v1/subscriptions/plans/get/responses/200/content/application/json/schema/properties/result/example",
+    "message": "\"nullable\" cannot be used without \"type\""
+   }
+  ],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   89,
+   57
+  ],
+  "flagged_by": [
+   "DriveBy v3.3.0",
+   "Spectral"
+  ],
+  "diff_stats": {
+   "added": 1577,
+   "removed": 108
+  },
+  "changed_paths_sample": [
+   "info/description",
+   "paths//v1/estimate/get/operationId",
+   "paths//v1/estimate/get/parameters/3",
+   "paths//v1/estimate/get/responses/200/content/application/json/examples/200",
+   "paths//v1/estimate/get/responses/200/content/application/json/examples/3. Get estimated price",
+   "paths//v1/estimate/get/responses/200/description",
+   "paths//v1/estimate/get/summary",
+   "paths//v1/estimate/get/tags"
+  ]
+ },
+ "pair16": {
+  "meta": {
+   "id": "pair16",
+   "provider": "dataflowkit.com",
+   "path": "APIs/dataflowkit.com/1.1/openapi.yaml",
+   "old_commit": "e6976107c8f76e6f5a593882f16348fccc9dd72b",
+   "old_date": "2020-07-22",
+   "new_commit": "02ccb7954ee97f9d15883226683ecb3207ef1a1c",
+   "new_date": "2020-11-09",
+   "old_bytes": 59469,
+   "new_bytes": 59489,
+   "n_commits_for_path": 3
+  },
+  "n_changed_paths": 1,
+  "driveby_v330": {
+   "old_exit": -9,
+   "new_exit": -9,
+   "ok": false
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   92,
+   92
+  ],
+  "flagged_by": []
+ },
+ "pair17": {
+  "meta": {
+   "id": "pair17",
+   "provider": "tvmaze.com",
+   "path": "APIs/tvmaze.com/1.0/openapi.yaml",
+   "old_commit": "94191c87fafe9772b0118ea9e79c2bb5d19cd823",
+   "old_date": "2020-11-16",
+   "new_commit": "7f9f9b47d40b14578bba481abe0f3fe2ddc88aa9",
+   "new_date": "2020-11-23",
+   "old_bytes": 30418,
+   "new_bytes": 30418,
+   "n_commits_for_path": 9
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 2,
+   "passed_new": 2,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair18": {
+  "meta": {
+   "id": "pair18",
+   "provider": "listennotes.com",
+   "path": "APIs/listennotes.com/2.0/openapi.yaml",
+   "old_commit": "e6976107c8f76e6f5a593882f16348fccc9dd72b",
+   "old_date": "2020-07-22",
+   "new_commit": "5e8ecf6277ed30ae98015b1f630f84c8a37350de",
+   "new_date": "2020-08-10",
+   "old_bytes": 84326,
+   "new_bytes": 101237,
+   "n_commits_for_path": 19
+  },
+  "n_changed_paths": 81,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 0,
+   "passed_new": 0,
+   "new_failed_checks": [
+    {
+     "check": "P002: All enums have descriptions",
+     "messages_new": [
+      "License information is provided"
+     ]
+    }
+   ],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   32,
+   24
+  ],
+  "flagged_by": [
+   "DriveBy v3.3.0"
+  ],
+  "diff_stats": {
+   "added": 509,
+   "removed": 28
+  },
+  "changed_paths_sample": [
+   "components/headers/X-ListenAPI-FreeQuota/schema/example",
+   "components/headers/X-ListenAPI-NextBillingDate/schema/example",
+   "components/headers/X-ListenAPI-Usage/schema/example",
+   "components/schemas/CustomAudio",
+   "components/schemas/DeletedItem",
+   "components/schemas/EpisodeFull/properties/image/$ref",
+   "components/schemas/EpisodeFull/properties/thumbnail/$ref",
+   "components/schemas/EpisodeImageField"
+  ]
+ },
+ "pair19": {
+  "meta": {
+   "id": "pair19",
+   "provider": "datumbox.com",
+   "path": "APIs/datumbox.com/1.0/openapi.yaml",
+   "old_commit": "02ccb7954ee97f9d15883226683ecb3207ef1a1c",
+   "old_date": "2020-11-09",
+   "new_commit": "94191c87fafe9772b0118ea9e79c2bb5d19cd823",
+   "new_date": "2020-11-16",
+   "old_bytes": 11129,
+   "new_bytes": 11129,
+   "n_commits_for_path": 5
+  },
+  "n_changed_paths": 1,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   84,
+   84
+  ],
+  "flagged_by": []
+ },
+ "pair20": {
+  "meta": {
+   "id": "pair20",
+   "provider": "departureboard.io",
+   "path": "APIs/departureboard.io/2.0/openapi.yaml",
+   "old_commit": "94191c87fafe9772b0118ea9e79c2bb5d19cd823",
+   "old_date": "2020-11-16",
+   "new_commit": "b4cac8041347a2687c851f72d3b44429a8bfaab0",
+   "new_date": "2021-02-01",
+   "old_bytes": 31809,
+   "new_bytes": 31789,
+   "n_commits_for_path": 8
+  },
+  "n_changed_paths": 1,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   92,
+   92
+  ],
+  "flagged_by": []
+ },
+ "pair21": {
+  "meta": {
+   "id": "pair21",
+   "provider": "presalytics.io",
+   "path": "APIs/presalytics.io/ooxml/0.1.0/openapi.yaml",
+   "old_commit": "e0a138a83bf3ad2e1741048c4622ce8e879a6b07",
+   "old_date": "2020-11-16",
+   "new_commit": "94191c87fafe9772b0118ea9e79c2bb5d19cd823",
+   "new_date": "2020-11-16",
+   "old_bytes": 275831,
+   "new_bytes": 275831,
+   "n_commits_for_path": 10
+  },
+  "n_changed_paths": 1,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": false
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   25,
+   25
+  ],
+  "flagged_by": []
+ },
+ "pair22": {
+  "meta": {
+   "id": "pair22",
+   "provider": "openchannel.io",
+   "path": "APIs/openchannel.io/market/2.0.24/openapi.yaml",
+   "old_commit": "7f9f9b47d40b14578bba481abe0f3fe2ddc88aa9",
+   "old_date": "2020-11-23",
+   "new_commit": "b4cac8041347a2687c851f72d3b44429a8bfaab0",
+   "new_date": "2021-02-01",
+   "old_bytes": 134896,
+   "new_bytes": 134876,
+   "n_commits_for_path": 10
+  },
+  "n_changed_paths": 1,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 2,
+   "passed_new": 2,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair23": {
+  "meta": {
+   "id": "pair23",
+   "provider": "openfigi.com",
+   "path": "APIs/openfigi.com/1.4.0/openapi.yaml",
+   "old_commit": "853d92233c8f9c08a9dc96b457fc0c6686c37765",
+   "old_date": "2021-06-21",
+   "new_commit": "4d66b23dc5948016b50e79b944a0b084c7000da7",
+   "new_date": "2021-07-12",
+   "old_bytes": 10277,
+   "new_bytes": 10261,
+   "n_commits_for_path": 10
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair24": {
+  "meta": {
+   "id": "pair24",
+   "provider": "clever-cloud.com",
+   "path": "APIs/clever-cloud.com/1.0.0/openapi.yaml",
+   "old_commit": "4d66b23dc5948016b50e79b944a0b084c7000da7",
+   "old_date": "2021-07-12",
+   "new_commit": "bdea260b91b4c49605ff3aa287e916031b80ca29",
+   "new_date": "2023-03-06",
+   "old_bytes": 169953,
+   "new_bytes": 195188,
+   "n_commits_for_path": 5
+  },
+  "n_changed_paths": 42,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 0,
+   "passed_new": 0,
+   "new_failed_checks": [
+    {
+     "check": "P003: Error responses follow consistent format",
+     "messages_new": [
+      "Common error responses are defined in components",
+      "Error responses follow consistent format"
+     ]
+    },
+    {
+     "check": "P003: Error responses include error codes",
+     "messages_new": [
+      "Common error responses are defined in components",
+      "Error responses follow consistent format"
+     ]
+    },
+    {
+     "check": "P004: All schemas specify data types",
+     "messages_new": []
+    }
+   ],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [
+   {
+    "rule": "oas3-valid-media-example",
+    "path": "components/examples/NetworkGroupLabelAlreadyTaken",
+    "message": "\"NetworkGroupLabelAlreadyTaken\" property must exist"
+   }
+  ],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": [
+   "DriveBy v3.3.0",
+   "Spectral"
+  ],
+  "diff_stats": {
+   "added": 916,
+   "removed": 35
+  },
+  "changed_paths_sample": [
+   "components/examples",
+   "components/requestBodies/deleteMatomo",
+   "components/requestBodies/listNetworkGroups",
+   "components/responses",
+   "components/schemas/AddonConfigProviderView",
+   "components/schemas/EnvVar",
+   "components/schemas/Function1RequestContextFutureRouteResult",
+   "components/schemas/Member/$ref"
+  ]
+ },
+ "pair25": {
+  "meta": {
+   "id": "pair25",
+   "provider": "botify.com",
+   "path": "APIs/botify.com/1.0.0/openapi.yaml",
+   "old_commit": "8af5478deebb70c01dc8155825528c18353d9deb",
+   "old_date": "2021-04-07",
+   "new_commit": "8fdc34733021312aff91f1508d94489cfd6bbd42",
+   "new_date": "2021-06-01",
+   "old_bytes": 72052,
+   "new_bytes": 71826,
+   "n_commits_for_path": 5
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 0,
+   "passed_new": 0,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   25,
+   25
+  ],
+  "flagged_by": []
+ },
+ "pair26": {
+  "meta": {
+   "id": "pair26",
+   "provider": "thebluealliance.com",
+   "path": "APIs/thebluealliance.com/3.8.0/openapi.yaml",
+   "old_commit": "853d92233c8f9c08a9dc96b457fc0c6686c37765",
+   "old_date": "2021-06-21",
+   "new_commit": "4d66b23dc5948016b50e79b944a0b084c7000da7",
+   "new_date": "2021-07-12",
+   "old_bytes": 180579,
+   "new_bytes": 173870,
+   "n_commits_for_path": 4
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 0,
+   "passed_new": 0,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   25,
+   25
+  ],
+  "flagged_by": []
+ },
+ "pair27": {
+  "meta": {
+   "id": "pair27",
+   "provider": "cloudmersive.com",
+   "path": "APIs/cloudmersive.com/ocr/v1/openapi.yaml",
+   "old_commit": "94afdfaa80a84c87baf98b1c8b90960f4d82a412",
+   "old_date": "2020-07-15",
+   "new_commit": "e6976107c8f76e6f5a593882f16348fccc9dd72b",
+   "new_date": "2020-07-22",
+   "old_bytes": 78251,
+   "new_bytes": 72665,
+   "n_commits_for_path": 12
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 0,
+   "passed_new": 0,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair28": {
+  "meta": {
+   "id": "pair28",
+   "provider": "cpy.re",
+   "path": "APIs/cpy.re/peertube/3.2.1/openapi.yaml",
+   "old_commit": "43a91d7c4ce4930de872dfc8b2fd7c6aa3ac9594",
+   "old_date": "2021-06-14",
+   "new_commit": "853d92233c8f9c08a9dc96b457fc0c6686c37765",
+   "new_date": "2021-06-21",
+   "old_bytes": 209099,
+   "new_bytes": 212187,
+   "n_commits_for_path": 3
+  },
+  "n_changed_paths": 22,
+  "driveby_v330": {
+   "old_exit": -9,
+   "new_exit": -9,
+   "ok": false
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair29": {
+  "meta": {
+   "id": "pair29",
+   "provider": "obono.at",
+   "path": "APIs/obono.at/1.4.0.0/openapi.yaml",
+   "old_commit": "43a91d7c4ce4930de872dfc8b2fd7c6aa3ac9594",
+   "old_date": "2021-06-14",
+   "new_commit": "4d66b23dc5948016b50e79b944a0b084c7000da7",
+   "new_date": "2021-07-12",
+   "old_bytes": 28878,
+   "new_bytes": 28463,
+   "n_commits_for_path": 5
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 2,
+   "passed_new": 2,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   10,
+   10
+  ],
+  "flagged_by": []
+ },
+ "pair30": {
+  "meta": {
+   "id": "pair30",
+   "provider": "okta.local",
+   "path": "APIs/okta.local/1.0.0/openapi.yaml",
+   "old_commit": "38c7024339e26887ae252efdfc62c9c1e8ff3363",
+   "old_date": "2021-07-05",
+   "new_commit": "4d66b23dc5948016b50e79b944a0b084c7000da7",
+   "new_date": "2021-07-12",
+   "old_bytes": 12289,
+   "new_bytes": 12285,
+   "n_commits_for_path": 2
+  },
+  "n_changed_paths": 0,
+  "driveby_v330": {
+   "old_exit": 1,
+   "new_exit": 1,
+   "ok": true,
+   "passed_old": 1,
+   "passed_new": 1,
+   "new_failed_checks": [],
+   "fixed_checks": []
+  },
+  "spectral_new_errors": [],
+  "vacuum_new_errors": [],
+  "vacuum_score": [
+   69,
+   69
+  ],
+  "flagged_by": []
+ }
+}
